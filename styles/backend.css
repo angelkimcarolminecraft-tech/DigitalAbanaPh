@@ -1,0 +1,210 @@
+/* ===== FRONTEND STYLES (backend.css) ===== */
+/* Base Reset */
+html {
+  font-family: "Roboto", Helvetica, Arial, sans-serif;
+  line-height: 1.15;
+  -ms-text-size-adjust: 100%;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background-color: #fff;
+  min-width: 1190px;
+  font-family: Montserrat, sans-serif;
+  font-weight: 400;
+  overflow-x: hidden;
+}
+
+/* -------------------------------
+   HEADER & NAVIGATION FIXES
+--------------------------------*/
+.page-header__topline {
+  height: 45px;
+  background-color: #333;
+  position: relative;
+  z-index: 2000;
+}
+
+.page-header__bottomline {
+  background-color: #f8f8f8;
+  position: relative;
+  z-index: 2100;
+}
+
+.page-header__bottomline .main-nav {
+  float: right;
+  position: relative;
+}
+
+.categories__item {
+  position: relative;
+  display: inline-block;
+  vertical-align: top;
+  margin-right: 57px;
+}
+
+.categories__link {
+  position: relative;
+  display: block;
+  padding-top: 45px;
+  padding-bottom: 53px;
+  font-size: 13px;
+  color: #222;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: color .3s;
+}
+
+.categories__link:hover {
+  color: #00c8c8;
+}
+
+/* Dropdown Fix */
+.page-header .dropdown {
+  position: absolute;
+  display: none;
+  left: 0;
+  top: 100%;
+  width: 470px;
+  padding: 30px 27px 20px;
+  background-color: #f8f8f8;
+  box-shadow: 0 17px 24px rgba(0, 0, 0, 0.2);
+  z-index: 2200;
+  pointer-events: auto;
+}
+
+.page-header .categories__item:hover > .dropdown {
+  display: block;
+  animation: dropdownFade .2s ease-out;
+}
+
+@keyframes dropdownFade {
+  from { opacity: 0; transform: scaleY(0.9); }
+  to { opacity: 1; transform: scaleY(1); }
+}
+
+/* Fix for link clicks inside dropdown */
+.page-header .dropdown a {
+  position: relative;
+  z-index: 2300;
+  pointer-events: auto;
+}
+
+/* Prevent invisible overlay blocking clicks */
+header, .page-header, nav {
+  position: relative;
+  pointer-events: auto;
+  z-index: 2000;
+}
+
+/* Basket / Login Area */
+.page-header__topline .basket {
+  float: right;
+  width: 147px;
+  position: relative;
+  z-index: 2300;
+}
+
+.page-header__topline .login__link:hover {
+  color: #00c8c8;
+}
+
+/* -------------------------------
+   BUTTONS / CART / HERO
+--------------------------------*/
+.btn--basket {
+  width: 100%;
+  height: 45px;
+  padding-left: 18px;
+  background-color: #00c8c8;
+  transition: background-color .3s;
+  color: #fff;
+}
+
+.btn--basket:hover {
+  background-color: #009595;
+}
+
+/* Cover section */
+.nero {
+  padding-top: 160px;
+  padding-bottom: 140px;
+  text-align: center;
+  text-transform: uppercase;
+  color: #fff;
+  background: #666 url("../images/banner-ave.jpg") no-repeat center/cover;
+}
+
+.nero__heading {
+  font-size: 48px;
+  font-weight: 700;
+}
+
+.nero__text {
+  font-size: 30px;
+}
+
+/* Hero button */
+.hero .btn1 {
+  text-decoration: none;
+  text-align: center;
+  color: gray;
+  font-size: 14px;
+  border: 1.5px solid gray;
+  background-color: #f8f8f8;
+  line-height: 40px;
+  padding: 0 10px;
+  position: relative;
+  top: 80px;
+  right: 210px;
+  float: right;
+  transition: 0.3s;
+}
+
+.hero .btn1:hover {
+  background-color: #009595;
+  color: white;
+}
+
+/* -------------------------------
+   DROPDOWN RESPONSIVE FIX
+--------------------------------*/
+@media (max-width: 991px) {
+  .page-header .dropdown {
+    position: static;
+    display: block;
+    width: 100%;
+    box-shadow: none;
+  }
+
+  .categories__item:hover > .dropdown {
+    display: block;
+  }
+}
+
+/* -------------------------------
+   UTILITIES / HELPERS
+--------------------------------*/
+.clearfix:after {
+  content: "";
+  display: table;
+  clear: both;
+}
+
+.tac {
+  text-align: center;
+}
+/* backend.css – add this at the bottom */
+.main-nav .categories__item:hover > .dropdown {
+  display: block !important;
+  visibility: visible;
+  opacity: 1;
+  transition: opacity 0.3s ease-in-out;
+  z-index: 9999;
+}
+
+/* fix overlapping elements blocking clicks */
+.dropdown {
+  pointer-events: auto !important;
+}

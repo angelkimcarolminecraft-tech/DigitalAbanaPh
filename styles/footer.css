@@ -1,0 +1,136 @@
+/* ===========================
+   AbanaPh / Avenue Footer Style
+   =========================== */
+
+.page-footer {
+  background-color: #111;
+  color: #ddd;
+  font-family: 'Poppins', sans-serif;
+  margin-top: 60px;
+}
+
+.footer-nav {
+  padding: 60px 0 40px;
+  border-bottom: 1px solid #222;
+}
+
+.footer-nav .container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 25px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 40px;
+}
+
+.footer-nav__heading {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #fff;
+  text-transform: uppercase;
+  margin-bottom: 15px;
+}
+
+.footer-nav__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.footer-nav__item {
+  margin-bottom: 10px;
+}
+
+.footer-nav__link {
+  color: #aaa;
+  text-decoration: none;
+  font-size: 0.9rem;
+  transition: color 0.2s ease;
+}
+
+.footer-nav__link:hover {
+  color: #ff9800;
+}
+
+.address {
+  color: #bbb;
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+.phone,
+.email {
+  color: #bbb;
+  font-size: 0.9rem;
+  margin-top: 8px;
+}
+
+.phone__number,
+.email__addr {
+  color: #ff9800;
+  text-decoration: none;
+}
+
+.phone__number:hover,
+.email__addr:hover {
+  text-decoration: underline;
+}
+
+/* --- Social + Award Banner --- */
+.banners {
+  background: #0e0e0e;
+  border-top: 1px solid #222;
+  padding: 25px 0;
+}
+
+.banner-social {
+  text-align: right;
+}
+
+.banner-social__link {
+  color: #aaa;
+  font-size: 1.2rem;
+  margin-left: 10px;
+  transition: color 0.2s ease;
+}
+
+.banner-social__link:hover {
+  color: #ff9800;
+}
+
+/* --- Bottom Line --- */
+.page-footer__subline {
+  background: #000;
+  color: #888;
+  font-size: 0.85rem;
+  padding: 15px 0;
+}
+
+.page-footer__subline .container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 25px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.copyright,
+.developer,
+.designby {
+  margin-top: 5px;
+}
+
+/* Responsive tweaks */
+@media (max-width: 768px) {
+  .footer-nav .container {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .page-footer__subline .container {
+    flex-direction: column;
+    text-align: center;
+    gap: 5px;
+  }
+}

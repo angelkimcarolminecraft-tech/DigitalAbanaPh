@@ -1,0 +1,315 @@
+/* ===========================================
+   BASIC RESET & TYPOGRAPHY
+=========================================== */
+html {
+  --bg1: #f5f3f3;
+  --nav-accent: #b99e04;
+  --muted: #7a7d82;
+  --topbar-height: 72px;
+  --menu-hover: #e4e4e4;
+  --nav-bg: #102E50;
+  --container-max: 1160px;
+  --wishlist-bg: #fff;
+  --card-accent: #ff7b2c;
+  --soft-shadow: 0 18px 40px rgba(26, 30, 35, 0.06);
+  --p: 'Poppins', 'Segoe UI', Arial, sans-serif;
+}
+
+*,
+*:before,
+*:after {
+  box-sizing: inherit;
+}
+
+body {
+  margin: 0;
+  min-width: 1190px;
+  font-family: Montserrat, sans-serif;
+  font-weight: 400;
+  background-color: white;
+}
+
+/* ===========================================
+   BUTTON STYLING
+=========================================== */
+.btnn,
+.btn--basket {
+  display: inline-block;
+  padding: 10px 20px;
+  font-size: 14px;
+  font-weight: 600;
+  text-align: center;
+  white-space: nowrap;
+  cursor: pointer;
+  text-decoration: none;
+  border: none;
+  border-radius: 5px;
+  user-select: none;
+}
+
+.btnn.btn--basket {
+  background-color: #00c8c8;
+  color: #fff;
+  transition: background-color 0.3s ease;
+}
+
+.btnn.btn--basket:hover {
+  background-color: #009595;
+}
+
+.btn--basket .icon-basket {
+  position: relative;
+  top: 3px;
+  margin-right: 10px;
+  font-size: 18px;
+}
+
+/* ===========================================
+   GENERAL ELEMENTS
+=========================================== */
+article,
+aside,
+footer,
+header,
+nav,
+section {
+  display: block;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  border-style: none;
+}
+
+a {
+  background-color: transparent;
+  text-decoration: none;
+  color: inherit;
+  transition: color 0.3s;
+}
+
+a:hover {
+  color: #00c8c8;
+}
+
+/* ===========================================
+   HEADER & NAVIGATION
+=========================================== */
+.page-header__topline {
+  height: 45px;
+  background-color: #333;
+}
+
+.page-header__topline .login {
+  float: right;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.page-header__topline .login__link {
+  display: block;
+  font-size: 13px;
+  color: #999;
+  line-height: 45px;
+  text-decoration: none;
+  transition: color 0.3s;
+}
+
+.page-header__topline .login__link:hover {
+  color: gray;
+}
+
+.page-header__bottomline {
+  background-color: #f8f8f8;
+  padding: 20px 0;
+}
+
+.page-header__bottomline .logo {
+  float: left;
+}
+
+.page-header__bottomline .main-nav {
+  float: right;
+}
+
+.page-header__bottomline .main-nav .categories {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  font-size: 0;
+}
+
+.page-header__bottomline .main-nav .categories__item {
+  display: inline-block;
+  margin-right: 40px;
+  position: relative;
+}
+
+.page-header__bottomline .main-nav .categories__link {
+  display: block;
+  padding: 20px 0;
+  font-size: 13px;
+  text-transform: uppercase;
+  color: #222;
+}
+
+.page-header__bottomline .main-nav .categories__link:hover {
+  color: #00c8c8;
+}
+
+/* ===========================================
+   HERO & BANNER SECTIONS
+=========================================== */
+.hero {
+  padding-top: 300px;
+  padding-bottom: 140px;
+  color: #fff;
+  background: #666 url(../images/photo0.png) no-repeat center;
+  background-size: cover;
+  text-align: center;
+}
+
+.hero .btn1 {
+  display: inline-block;
+  text-decoration: none;
+  color: gray;
+  font-size: 14px;
+  font-family: Roboto;
+  border: 1.5px solid gray;
+  background-color: #f8f8f8;
+  padding: 10px 20px;
+  transition: 0.3s;
+}
+
+.hero .btn1:hover {
+  background-color: #009595;
+  color: white;
+}
+
+.nero {
+  padding-top: 160px;
+  padding-bottom: 140px;
+  font-family: 'montserratlight', sans-serif;
+  text-align: center;
+  text-transform: uppercase;
+  color: #fff;
+  background: #666 url("../images/banner-ave.jpg") no-repeat center;
+  background-size: cover;
+}
+
+.nero__heading {
+  font-size: 48px;
+  font-weight: 700;
+}
+
+.nero__text {
+  font-size: 30px;
+}
+
+/* ===========================================
+   FOOTER
+=========================================== */
+.page-footer {
+  background-color: #f8f8f8;
+  color: #777;
+  font-size: 14px;
+}
+
+.page-footer .footer-nav {
+  padding: 60px 0;
+}
+
+.page-footer .footer-nav__heading {
+  margin-bottom: 20px;
+  color: #575153;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.page-footer__subline {
+  padding: 15px;
+  font-size: 13px;
+  color: #777;
+  background-color: #333;
+}
+
+/* ===========================================
+   UTILITIES & WRAPPERS
+=========================================== */
+.wrapper {
+  text-align: center;
+  width: 40em;
+  margin: 2.5em auto;
+  padding: 1em;
+  border-radius: 8px;
+  border-top: 1px solid #eee;
+}
+
+.todo a {
+  padding: 1em;
+  border-radius: 4px;
+  color: black;
+  font-family: montserratlight;
+  font-size: 0.9em;
+  text-decoration: none;
+}
+
+.todo a:hover {
+  color: #009595;
+}
+
+.tac {
+  text-align: center;
+}
+
+/* ========= HERO DYNAMIC BACKGROUND ========= */
+.hero {
+  position: relative;
+  height: 420px;
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(16, 46, 80, 0.45);
+}
+
+.hero-text {
+  position: relative;
+  z-index: 2;
+  color: #fff;
+  text-align: center;
+}
+
+.hero-text h1 {
+  font-size: 44px;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+
+.hero-text p {
+  font-size: 18px;
+  margin-bottom: 25px;
+}
+
+.shop-btn {
+  background: #ff7b2e;
+  color: white;
+  padding: 12px 28px;
+  border-radius: 6px;
+  text-decoration: none;
+  font-weight: 600;
+  transition: 0.3s;
+}
+
+.shop-btn:hover {
+  background: #e36f27;
+}

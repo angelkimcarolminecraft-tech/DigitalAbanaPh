@@ -1,0 +1,773 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>AbanaPh - My Wishlist</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <link rel="icon" type="image/png" sizes="100x100" href="../assets/images/logo2.png" />
+  <style>
+    :root {
+      --bg1: #eaf3fc;
+  --nav-accent: #b99e04;
+  --muted: #7a7d82;
+  --topbar-height: 72px;
+  --menu-hover: #e4e4e4;
+  --nav-bg: #102E50;
+  --container-max: 1160px;
+  --wishlist-bg: #fff;
+  --card-accent: #ff7b2c;
+  --soft-shadow: 0 18px 40px rgba(26,30,35,0.06);
+  --p: 'Poppins', 'Segoe UI', Arial, sans-serif;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Poppins', 'Segoe UI', Arial, sans-serif;
+      background: var(--bg1);
+      color: var(--muted);
+    }
+    .page-bg {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      background: var(--bg1);
+    }
+    .topbar {
+      position: sticky;
+      top: 0;
+      left: 0;
+      z-index: 1000;
+      width: 100%;
+      background-color: var(--nav-bg);
+      padding: 10px 20px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      height: var(--topbar-height);
+      color: #fff;
+    }
+    .nav-logo { display: flex; align-items: center; gap: 10px; flex: 0 0 auto;}
+    .nav-logo img { width: 100px; height: 100px; object-fit: cover;}
+    .nav-logo span { margin-left: -30px; font-size: 20px; font-weight: 700; color: var(--nav-accent);}
+    .searchwrap {
+      flex: 1 1 auto; display: flex; justify-content: center; align-items: center;
+    }
+    .searchwrap input {
+      margin-left: -10px; width: 100%; max-width: 500px; padding: 12px 18px;
+      border-radius: 28px 0 0 28px; border: none; background: #fff; font-size: 15px; outline: none;
+    }
+    .search-btn {
+      padding: 12.5px 15px; background-color: #dfdfdf; border: none; border-radius: 0 28px 28px 0;
+      color: #000; cursor: pointer; font-size: 16px; display: flex; justify-content: center; align-items: center;
+    }
+    .search-btn:hover { background-color: #8b8b8b; color: #fff;}
+    .top-actions { display: flex; align-items: center; gap: 10px; }
+    .icon-btn {
+      border: none; background: transparent; padding: 10px; border-radius: 12px;
+      cursor: pointer; position: relative; color: #fff;
+      transition: 0.3s ease, color 0.3s ease; 
+      display: flex; align-items: center; justify-content: center;
+    }
+    .icon-btn:hover { background: rgba(59,130,246,0.08); color: var(--nav-accent);}
+    .icon-btn svg,
+.icon-btn i {
+  height: 24px; /* or 20px if you prefer; just keep it consistent for all */
+  width: 24px;  /* set width similarly */
+  display: inline-block;
+  vertical-align: middle;
+}
+
+.icon-btn.cart-btn svg {
+  width: 28px;
+  height: 28px;
+}
+    .icon-btn .badge {
+      position: absolute; right: 6px; top: 6px; background: var(--nav-accent);
+      color: #fff; border-radius: 999px; font-size: 11px; padding: 4px 6px; line-height: 1;
+    }
+    .avatar a { color: #fff; transition: color 0.3s; text-decoration: none;}
+    .avatar a:hover { color: var(--nav-accent);}
+    .avatar a i { font-size: 20px; }
+
+    .container { max-width: 1700px; margin: 0 auto; width: 100%; }
+    .main-menu-bar { display: flex; justify-content: space-between; align-items: center; padding: 8px 24px; background: #fff; border-bottom: 1px solid #eee; margin-bottom: 30px; position: sticky; top: 72px; z-index: 999; }
+    .dropdown { position: relative; display: inline-block;  }
+    .menu-btn {
+      margin-left: 20px;
+      background: var(--nav-bg); color: #fffdfd; font-weight: 500; font-size: 15px;
+      border: none; border-radius: 8px; display: flex; align-items: center; gap: 8px;
+      padding: 10px 24px; cursor: pointer; transition: background 0.2s;
+    }
+    .menu-btn:hover { background: #73869c; }
+    .dropdown-content {
+      margin-left: 25px;
+      display: none; position: absolute; background-color: #f1f1f1;
+      min-width: 225px; box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+      border-radius: 6px; z-index: 1000; top: 100%; left: 0;
+    }
+    .dropdown-content a {
+      color: #262b35; padding: 12px 16px; text-decoration: none; display: block; font-size: 14px; font-weight: 500; transition: background-color 0.2s;
+    }
+    .dropdown-content a:hover { background-color: #dfdfdf; }
+    .dropdown:hover .dropdown-content { display: block; }
+    .menu-links-right { display: flex; gap: 16px; }
+    .menu-link {
+      color: #262b35; text-decoration: none; font-size: 15px; font-weight: 500;
+      padding: 7px 18px; border-radius: 6px; transition: background 0.2s, color 0.2s;
+    }
+    .menu-link.active, .menu-link:hover { color: var(--nav-bg); background: var(--menu-hover);}
+    footer {
+      background: #fff;
+      text-align: center;
+      padding: 20px;
+      margin-top: 40px;
+      border-top: 1px solid #ddd;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    /* START WISHLIST CUSTOM CSS */
+    .wishlist-container {
+      max-width: 1160px;
+      margin: 40px auto;
+      padding: 0 32px;
+    }
+    .wishlist-card {
+      background: var(--wishlist-bg);
+      border-radius: 18px;
+      box-shadow: 0 4px 24px rgba(44,62,80,.09);
+      padding: 38px 28px 32px 28px;
+      margin-bottom: 42px;
+    }
+    .wishlist-card h1 {
+      font-size: 2rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+      color: #203457;
+      letter-spacing: .5px;
+    }
+    .wishlist-info {
+      color: #637d9c;
+      margin-bottom: 26px;
+      font-size: 1.1rem;
+    }
+    .wishlist-table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      background: var(--wishlist-bg);
+    }
+    .wishlist-table th, .wishlist-table td {
+      text-align: left;
+      padding: 22px 14px;
+      vertical-align: middle;
+      font-size: 1.09rem;
+    }
+    .wishlist-table th {
+      background: #f6faff;
+      color: #253858;
+      font-weight: 700;
+      border-bottom: 2px solid #e2eaf2;
+      font-size: 1.1rem;
+    }
+    .wishlist-table tr:not(:last-child) td {
+      border-bottom: 1.5px solid #e3e7ef;
+    }
+    .product-cell {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .product-avatar {
+      width: 56px;
+      height: 56px;
+      border-radius: 14px;
+      object-fit: cover;
+      background: #ececec;
+      color: #444b53;
+      font-size: 2rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid #e3e7ef;
+    }
+    .product-info {
+      display: flex;
+      flex-direction: column;
+    }
+    .product-name {
+      color: #18406a;
+      font-weight: 600;
+      font-size: 1.13rem;
+      margin-bottom: 1px;
+    }
+    .product-details {
+      color: #92a5b3;
+      font-size: 13px;
+    }
+    .status {
+      display: inline-block;
+      padding: 9px 20px;
+      border-radius: 13px;
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: .3px;
+      border-width: 1.2px;
+      border-style: solid;
+    }
+    .status.in-stock {
+      background: #d7f9e7;
+      color: #228a5f;
+      border-color: #b2f5dd;
+    }
+    .status.out-of-stock {
+      background: #fff1f1;
+      color: #ea5858;
+      border-color: #f7b3b3;
+    }
+    .action-btn, .contact-btn {
+      padding: 12px 38px;
+      border: none;
+      border-radius: 9px;
+      font-size: 17px;
+      cursor: pointer;
+      font-weight: 500;
+      background: #2479fd;
+      color: #fff;
+      box-shadow: 0 2px 8px rgba(70,136,200,0.09);
+      transition: background 0.2s, box-shadow 0.2s;
+      margin-right: 2px;
+    }
+    .action-btn:hover {
+      background: #1452ba;
+      box-shadow: 0 3px 14px rgba(50,100,200,0.13);
+    }
+    .contact-btn {
+      background: #374166;
+    }
+    .contact-btn:hover {
+      background: #232840;
+    }
+    .remove-btn {
+      background: none;
+      border: none;
+      color: #b4b4b4;
+      font-size: 22px;
+      cursor: pointer;
+      margin-left: 8px;
+      border-radius: 6px;
+      transition: color 0.14s, background 0.12s;
+      padding: 6px;
+    }
+    .remove-btn:hover {
+      color: #ea5858;
+      background: #fff0f0;
+    }
+    @media (max-width: 1000px) {
+      .wishlist-container { max-width: 100%; padding: 0 12px; }
+      .wishlist-card { padding: 18px 2px; }
+      .wishlist-table th, .wishlist-table td { padding: 9px 3px; }
+    }
+    /* END WISHLIST CSS */
+
+
+
+
+
+
+
+    body {
+      font-family: var(--p);
+      margin: 0;
+      padding: 0;
+      background: var(--bg1);
+    }
+    #chat-icon {
+      position: fixed;
+      right: 30px;
+      bottom: 30px;
+      background: var(--nav-bg);
+      color: var(--nav-accent);
+      width: 55px;
+      height: 55px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      font-size: 33px;
+      cursor: pointer;
+      box-shadow: var(--soft-shadow);
+      z-index: 1001;
+      border: 3px solid var(--nav-accent);
+      transition: box-shadow 0.2s, background 0.2s, border 0.2s;
+    }
+    #chat-icon:hover {
+      box-shadow: 0 6px 20px rgba(16,46,80,0.22);
+      background: var(--card-accent);
+      color: #fff;
+      border: 3px solid #fff;
+    }
+    #chat-icon i { font-size: 32px; }
+    #chat-window {
+      position: fixed;
+      right: 30px;
+      bottom: 100px;
+      width: 350px;
+      box-shadow: 0 4px 24px rgba(0,0,0,0.2);
+      border-radius: 12px;
+      background: #fff;
+      z-index: 1002;
+      display: flex;
+      flex-direction: column;
+    }
+    .hidden { display: none !important; }
+    .chat-header {
+      background: var(--nav-bg);
+      color: #fff;
+      padding: 16px;
+      border-radius: 12px 12px 0 0;
+      font-weight: bold;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    #close-chat { cursor: pointer; font-size: 20px; }
+    #chat-messages {
+      flex: 1;
+      padding: 16px;
+      overflow-y: auto;
+      max-height: 225px;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+    .message-row {
+      display: flex;
+      align-items: flex-end;
+      margin-bottom: 14px;
+    }
+    .message-row.user { justify-content: flex-end; }
+    .message-row.owner { justify-content: flex-start; }
+    .profile-img {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      margin-right: 8px;
+      background: #ddd;
+      object-fit: cover;
+      display: block;
+    }
+    .message-bubble {
+      max-width: 75%;
+      padding: 12px 16px;
+      border-radius: 8px;
+      font-size: 15px;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+    }
+    .owner .message-bubble {
+      background: #f3f6fb;
+      color: #333;
+      border: 1px solid #e4eaf7;
+    }
+    .user .message-bubble {
+      background: #e7ffe7;
+      color: #284d28;
+      border: 1px solid #c1eac1;
+    }
+    .message-name {
+      font-weight: 600;
+      font-size: 13px;
+      margin-bottom: 3px;
+      color: #1976d2;
+    }
+    .owner .message-name { color: #545c67; }
+    .message-time {
+      font-size: 11px;
+      margin-top: 4px;
+      color: #999;
+      align-self: flex-end;
+    }
+    .message-row.user .profile-img {
+      margin-left: 8px;
+      margin-right: 0;
+    }
+    #faq-bubbles-bar {
+      width: 100%;
+      overflow-x: auto !important;
+      overflow-y: hidden;
+      display: flex;
+      flex-shrink: 0;
+      background: #f7f9fd;
+      border-top: 1px solid #eee;
+      border-bottom: 1px solid #eee;
+      padding: 8px 0;
+      scroll-behavior: smooth;
+      scrollbar-color: #b99e04 #eee;
+      scrollbar-width: thin;
+    }
+    #faq-bubbles-bar::-webkit-scrollbar {
+      height: 8px;
+      background: #eee;
+    }
+    #faq-bubbles-bar::-webkit-scrollbar-thumb {
+      background: #b99e04;
+      border-radius: 8px;
+    }
+    .faq-btn {
+      background: #e9ecf5;
+      color: #0056b3;
+      border-radius: 16px;
+      padding: 7px 16px;
+      font-size: 15px;
+      cursor: pointer;
+      border: none;
+      margin: 0 7px 0 0;
+      display: inline-block;
+      transition: background 0.2s;
+      white-space: nowrap;
+      flex: 0 0 auto;
+    }
+    .faq-btn:last-child { margin-right: 0; }
+    .faq-btn:hover { background: #d6dbf5; }
+    #chat-input-area {
+      display: flex;
+      padding: 12px;
+      border-radius: 0 0 12px 12px;
+      background: #fafbfc;
+      border-top: 1px solid #eee;
+    }
+    #chat-input {
+      flex: 1;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      padding: 8px;
+      font-size: 15px;
+    }
+    #send-btn {
+      background: var(--nav-bg);
+      color: #fff;
+      border: none;
+      margin-left: 6px;
+      border-radius: 8px;
+      padding: 0 18px;
+      font-size: 15px;
+      cursor: pointer;
+    }
+    @media (max-width: 400px) {
+      #chat-window { width: 96vw; }
+    }
+
+  </style>
+</head>
+<body>
+  <div class="page-bg">
+    <!-- HEADER NAVBAR -->
+    <header class="topbar" role="banner" aria-label="Primary header">
+      <div class="nav-logo">
+        <img src="http://localhost/DigitalStoreAbana/assets/images/logo.png" alt="Abana Logo" />
+        <span>AbanaPh</span>
+      </div>
+      <div class="searchwrap">
+        <input type="text" id="search-input" placeholder="Search products" aria-label="Search products" />
+        <button class="search-btn" title="Search">
+          <i class="fa fa-search"></i>
+        </button>
+      </div>
+      <div class="top-actions">
+        <button class="icon-btn cart-btn" title="cart" aria-label="Cart">
+          <svg viewBox="0 0 24 24">
+            <path d="M3 3h2l1 12h12l1-7H8"
+              stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+          </svg>
+          <span class="badge">6</span>
+        </button>
+        
+        <button class="icon-btn" title="favorites" aria-label="Favorites">
+          <i class="fa-regular fa-heart" style="font-size:20px;"></i>
+        </button>
+        <button class="icon-btn" title="notifications" aria-label="Notifications">
+          <i class="fa-regular fa-bell" style="font-size:20px;"></i>
+        </button>
+        
+        <div class="avatar">
+          <a href="#"><i class="fa-solid fa-user"></i></a>
+        </div>
+        
+      </div>
+    </header>
+
+    <div class="container">
+      <!-- MAIN MENU BAR -->
+      <div class="main-menu-bar">
+        <div class="dropdown">
+          <button class="menu-btn">
+            <i class="fa fa-th-large"></i> Browse All Categories <i class="fa fa-chevron-down"></i>
+          </button>
+          <div class="dropdown-content">
+            <a href="#">Fruits</a>
+            <a href="#">Vegetables</a>
+            <a href="#">Dairy</a>
+            <a href="#">Snacks</a>
+          </div>
+        </div>
+        <div class="menu-links-right">
+          <a href="#" class="menu-link">Home</a>
+          <a href="#" class="menu-link">Shop</a>
+          <a href="#" class="menu-link">About</a>
+          <a href="#" class="menu-link">Contact</a>
+        </div>
+      </div>
+
+      <!-- WISHLIST UI STARTS HERE -->
+      <div class="wishlist-container">
+        <div class="wishlist-card">
+          <h1>My Wishlist</h1>
+          <p class="wishlist-info">There are <span id="productCount">5</span> products in this wishlist.</p>
+          <table class="wishlist-table">
+            <thead>
+              <tr>
+                <th>Product</th>
+                <th>Amount</th>
+                <th>Status</th>
+                <th>Actions</th>
+                <th>Remove</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="product-cell">
+                  <div class="product-avatar">B</div>
+                  <div class="product-info">
+                    <span class="product-name">Organic Banana</span>
+                    <span class="product-details">$6.98 / lb</span>
+                  </div>
+                </td>
+                <td>$35.00</td>
+                <td><span class="status in-stock">In Stock</span></td>
+                <td><button class="action-btn">Add to Cart</button></td>
+                <td><button class="remove-btn" onclick="removeRow(this)" title="Remove">&#128465;</button></td>
+              </tr>
+              <tr>
+                <td class="product-cell">
+                  <div class="product-avatar">K</div>
+                  <div class="product-info">
+                    <span class="product-name">Fresh Kiwi</span>
+                    <span class="product-details">4 no</span>
+                  </div>
+                </td>
+                <td>$20.97</td>
+                <td><span class="status out-of-stock">Out of Stock</span></td>
+                <td><button class="contact-btn">Contact us</button></td>
+                <td><button class="remove-btn" onclick="removeRow(this)" title="Remove">&#128465;</button></td>
+              </tr>
+              <tr>
+                <td class="product-cell">
+                  <div class="product-avatar">P</div>
+                  <div class="product-info">
+                    <span class="product-name">Golden Pineapple</span>
+                    <span class="product-details">2 no</span>
+                  </div>
+                </td>
+                <td>$35.00</td>
+                <td><span class="status in-stock">In Stock</span></td>
+                <td><button class="action-btn">Add to Cart</button></td>
+                <td><button class="remove-btn" onclick="removeRow(this)" title="Remove">&#128465;</button></td>
+              </tr>
+              <tr>
+                <td class="product-cell">
+                  <div class="product-avatar">R</div>
+                  <div class="product-info">
+                    <span class="product-name">BeatRoot</span>
+                    <span class="product-details">1 kg</span>
+                  </div>
+                </td>
+                <td>$29.00</td>
+                <td><span class="status in-stock">In Stock</span></td>
+                <td><button class="action-btn">Add to Cart</button></td>
+                <td><button class="remove-btn" onclick="removeRow(this)" title="Remove">&#128465;</button></td>
+              </tr>
+              <tr>
+                <td class="product-cell">
+                  <div class="product-avatar">A</div>
+                  <div class="product-info">
+                    <span class="product-name">Fresh Apple</span>
+                    <span class="product-details">2 kg</span>
+                  </div>
+                </td>
+                <td>$70.00</td>
+                <td><span class="status in-stock">In Stock</span></td>
+                <td><button class="action-btn">Add to Cart</button></td>
+                <td><button class="remove-btn" onclick="removeRow(this)" title="Remove">&#128465;</button></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <!-- WISHLIST UI ENDS -->
+
+
+      <div id="chat-icon">
+        <i class="fa-regular fa-comment-dots" aria-hidden="true"></i>
+      </div>
+      <div id="chat-window" class="hidden">
+        <div class="chat-header">
+          Shop Owner Chat
+          <span id="close-chat">✖</span>
+        </div>
+        <div id="chat-messages"></div>
+        <div id="faq-bubbles-bar">
+          <button class="faq-btn" data-answer="Shipping is usually 2-3 days.">How long is shipping?</button>
+          <button class="faq-btn" data-answer="You can pay via GCash, credit card, or COD.">Payment methods?</button>
+          <button class="faq-btn" data-answer="Yes, all items are authentic and new.">Are items authentic?</button>
+          <button class="faq-btn" data-answer="You can return items within 7 days.">Return policy?</button>
+          <button class="faq-btn" data-answer="Contact us at support@example.com.">Contact us</button>
+          <button class="faq-btn" data-answer="Free shipping for orders > $50.">Free shipping?</button>
+          <button class="faq-btn" data-answer="Discounts available during sales.">Discounts?</button>
+          <!-- Add or remove buttons as needed -->
+        </div>
+        <div id="chat-input-area">
+          <input type="text" id="chat-input" placeholder="Type a message..." autocomplete="off"/>
+          <button id="send-btn">Send</button>
+        </div>
+      </div>
+
+    </div> <!-- END .container -->
+    <!-- FOOTER -->
+    <footer>
+      <p>© 2025 Abana Digital Store. All rights reserved.</p>
+    </footer>
+  </div>
+
+  <!-- Wishlist UI JS -->
+  <script>
+    function removeRow(btn) {
+      var row = btn.closest('tr');
+      if(row) {
+        row.parentNode.removeChild(row);
+        updateProductCount();
+      }
+    }
+    function updateProductCount() {
+      var count = document.querySelectorAll('.wishlist-table tbody tr').length;
+      document.getElementById('productCount').innerText = count;
+    }
+
+
+
+
+
+
+
+
+
+
+
+    const ownerProfile = "https://i.imgur.com/qIufhof.png";
+    const userProfile = "https://randomuser.me/api/portraits/women/68.jpg";
+
+    function createMessageRow(type, name, text, profile, time) {
+      return `
+        <div class="message-row ${type}">
+          ${type === 'owner' ? `<img class="profile-img" src="${profile}" alt="Owner">` : ''}
+          <div class="message-bubble">
+            <span class="message-name">${name}</span>
+            <span>${text}</span>
+            <span class="message-time">${time}</span>
+          </div>
+          ${type === 'user' ? `<img class="profile-img" src="${profile}" alt="Me">` : ''}
+        </div>`;
+    }
+
+    function formatTime(date) {
+      let h = date.getHours(), m = date.getMinutes();
+      let ampm = h >= 12 ? 'PM' : 'AM';
+      h = h % 12 || 12;
+      m = m < 10 ? '0' + m : m;
+      return `${h}:${m} ${ampm}`;
+    }
+
+    var chatIcon = document.getElementById('chat-icon');
+    var chatWindow = document.getElementById('chat-window');
+    var closeChat = document.getElementById('close-chat');
+    var chatMessages = document.getElementById('chat-messages');
+    var chatInput = document.getElementById('chat-input');
+    var sendBtn = document.getElementById('send-btn');
+    var faqBar = document.getElementById('faq-bubbles-bar');
+
+    var showWelcome = true;
+    var welcomeMessage = createMessageRow(
+      'owner',
+      'Company',
+      "Welcome! Feel free to chat with us about products or questions.",
+      ownerProfile,
+      formatTime(new Date())
+    );
+
+    chatIcon.addEventListener('click', function() {
+      if (chatWindow.classList.contains('hidden')) {
+        chatWindow.classList.remove('hidden');
+        if (chatMessages.innerHTML.trim() === "" && showWelcome) {
+          chatMessages.innerHTML = welcomeMessage;
+          chatMessages.scrollTop = chatMessages.scrollHeight;
+          showWelcome = false;
+        }
+      } else {
+        chatWindow.classList.add('hidden');
+      }
+    });
+
+    closeChat.addEventListener('click', function() {
+      chatWindow.classList.add('hidden');
+    });
+
+    // FAQ bubble click = send question and answer to chat
+    faqBar.addEventListener('click', function(event) {
+      if (event.target.classList.contains('faq-btn')) {
+        var userMsg = event.target.textContent;
+        var answer = event.target.getAttribute('data-answer');
+        chatMessages.innerHTML += createMessageRow(
+          'user',
+          'Me',
+          userMsg,
+          userProfile,
+          formatTime(new Date())
+        );
+        chatMessages.scrollTop = chatMessages.scrollHeight;
+        setTimeout(function() {
+          chatMessages.innerHTML += createMessageRow(
+            'owner',
+            'Shop Owner',
+            answer,
+            ownerProfile,
+            formatTime(new Date())
+          );
+          chatMessages.scrollTop = chatMessages.scrollHeight;
+        }, 700);
+      }
+    });
+
+    sendBtn.addEventListener('click', sendUserMessage);
+    chatInput.addEventListener('keypress', function(e) {
+      if (e.key === 'Enter') sendUserMessage();
+    });
+
+    function sendUserMessage() {
+      var text = chatInput.value.trim();
+      if (text === '') return;
+      chatMessages.innerHTML += createMessageRow(
+        'user',
+        'Me',
+        text,
+        userProfile,
+        formatTime(new Date())
+      );
+      chatInput.value = '';
+      chatMessages.scrollTop = chatMessages.scrollHeight;
+    }
+  </script>
+</body>
+</html>

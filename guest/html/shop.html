@@ -1,0 +1,1429 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>AbanaPh</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <link rel="icon" type="image/png" sizes="100x100" href="../assets/images/logo2.png" />
+  <style>
+    :root {
+      --bg1: #d5e0f1;
+      --card-bg: #fff;
+      --muted: #7a7d82;
+      --nav-accent: #b99e04;
+      --card-accent: #ff7b2c;
+      --soft-shadow: 0 18px 40px rgba(26,30,35,0.06);
+      --p: 'Poppins', sans-serif;
+      --topbar-height: 72px;
+    }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      font-family: var(--p);
+      background: var(--bg1);
+      color: var(--muted);
+    }
+    .page-bg {
+      min-height: 100vh;          /* fill at least the viewport */
+  display: flex;
+  flex-direction: column;
+    }
+
+    /* TOPBAR */
+    .topbar {
+      position: sticky;
+      top: 0;
+      left: 0;
+      z-index: 1000;
+      width: 100%;
+      background-color: #102E50;
+      padding: 10px 20px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      height: var(--topbar-height);
+      color: #fff;
+    }
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex: 0 0 auto;
+    }
+    .nav-logo img {
+      width: 100px;
+      height: 100px;
+      object-fit: cover;
+    }
+    .nav-logo span {
+      margin-left: -30px;
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--nav-accent);
+    }
+    .searchwrap {
+      flex: 1 1 auto;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    .searchwrap input {
+      margin-left: -10px;
+      width: 100%;
+      max-width: 500px;
+      padding: 12px 18px;
+      border-radius: 28px 0 0 28px;
+      border: none;
+      background: #fff;
+      font-size: 15px;
+      outline: none;
+    }
+    .search-btn {
+      padding: 12.5px 15px;
+      background-color: #dfdfdf;
+      border: none;
+      border-radius: 0 28px 28px 0;
+      color: #000;
+      cursor: pointer;
+      font-size: 16px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    .search-btn:hover {
+      background-color: #8b8b8b;
+      color: #fff;
+    }
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .icon-btn {
+      border: none;
+      background: transparent;
+      padding: 10px;
+      border-radius: 12px;
+      cursor: pointer;
+      position: relative;
+      color: #fff;
+      transition: 0.3s ease, color 0.3s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .icon-btn svg,
+.icon-btn i {
+  height: 24px; /* or 20px if you prefer; just keep it consistent for all */
+  width: 24px;  /* set width similarly */
+  display: inline-block;
+  vertical-align: middle;
+}
+
+.icon-btn.cart-btn svg {
+  width: 28px;
+  height: 28px;
+}
+    .icon-btn:hover {
+      background: rgba(59, 130, 246, 0.08);
+      color: var(--nav-accent);
+    }
+    .icon-btn .badge {
+      position: absolute;
+      right: 6px;
+      top: 6px;
+      background: var(--nav-accent);
+      color: #fff;
+      border-radius: 999px;
+      font-size: 11px;
+      padding: 4px 6px;
+      line-height: 1;
+    }
+    .avatar a {
+      color: #fff;
+      transition: color 0.3s ease;
+      text-decoration: none;
+    }
+    .avatar a:hover {
+      color: var(--nav-accent);
+    }
+    .avatar a i {
+      font-size: 20px;
+    }
+
+    /* MAIN MENU BAR */
+    .container {
+      max-width: 1700px;
+  margin: 0 auto;
+  padding: 0;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;              /* prevent overflow inflation in flex context */
+    }
+    .container img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+    }
+    .main-menu-bar {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 8px 24px; background: #fff; border-bottom: 1px solid #eee; margin-bottom: 30px;
+      position: sticky;
+      top: 72px;
+      z-index: 999;
+    }
+    .dropdown { position: relative; display: inline-block;  }
+    .menu-btn {
+      margin-left: 20px;
+      background: #102E50; color: #fffdfd; font-weight: 500; font-size: 15px;
+      border: none; border-radius: 8px; display: flex; align-items: center; gap: 8px;
+      padding: 10px 24px; cursor: pointer; transition: background 0.2s;
+    }
+    .menu-btn:hover { background: #73869c; }
+    .menu-btn i { font-size: 18px; }
+    .dropdown-content {
+      margin-left: 25px;
+      display: none; position: absolute; background-color: #f1f1f1;
+      min-width: 225px; box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+      border-radius: 6px; z-index: 1000; top: 100%; left: 0;
+    }
+    .dropdown-content a {
+      color: #262b35; padding: 12px 16px; text-decoration: none; display: block; font-size: 14px; font-weight: 500; transition: background-color 0.2s;
+    }
+    .dropdown-content a:hover { background-color: #dfdfdf; }
+    .dropdown:hover .dropdown-content { display: block; }
+    .menu-links-right { display: flex; gap: 16px; }
+    .menu-link {
+      color: #262b35; text-decoration: none; font-size: 15px; font-weight: 500;
+      padding: 7px 18px; border-radius: 6px; transition: background 0.2s, color 0.2s;
+    }
+    .menu-link.active, .menu-link:hover { color: #102E50; background: #e4e4e4; }
+
+    /* Page header */
+    .page-header {
+      background-color: #f9f9f9;
+      padding: 45px 40px;
+      text-align: center;
+      color: #333;
+      font-weight: 700;
+      margin-bottom: 30px;
+      
+    }
+    .page-header h1 {
+      margin: 0 0 8px;
+      font-size: 28px;
+      font-weight: 700;
+    }
+    .breadcrumb a {
+      color: #666;
+      text-decoration: none;
+      font-weight: 400;
+      margin-right: 6px;
+    }
+    .breadcrumb span {
+      font-weight: 300;
+      color: #999;
+    }
+
+    /* Active Filter Bar */
+    .active-filter-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+      font-family: var(--p);
+      position: relative;
+    }
+    #active-filters-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      flex-grow: 1;
+    }
+    .af-label {
+      color: #484848;
+      font-size: 16px;
+      margin-right: 10px;
+      margin-left: 10px;
+      white-space: nowrap;
+    }
+    #active-filters {
+      display: flex;
+      gap: 10px;
+      overflow: hidden;
+      min-width: 140px;
+      max-width: 100%;
+      align-items: center;
+    }
+    .filter-chip {
+      flex-shrink: 0;
+      white-space: nowrap;
+      background: #173e26;
+      color: #fff;
+      padding: 6px 16px;
+      border-radius: 18px;
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .filter-chip .remove-chip {
+      background: none;
+      border: none;
+      color: #fff;
+      cursor: pointer;
+      font-weight: bold;
+      font-size: 16px;
+      display: inline-block;
+    }
+    .filter-toggle-button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: #173e26;
+      color: white;
+      border-radius: 18px;
+      cursor: pointer;
+      padding: 6px 12px;
+      font-size: 14px;
+      margin-left: 0;
+      margin-top: 2px;
+    }
+    .hidden-filters-dropdown {
+      position: absolute;
+      left: 140px;
+      top: 65px;
+      background: rgba(92, 91, 91, 0.342);
+      box-shadow: var(--soft-shadow);
+      border-radius: 8px;
+      min-width: 230px;
+      max-width: 340px;
+      max-height: 180px;
+      overflow-y: auto;
+      padding: 8px 12px;
+      display: none;
+      z-index: 10000;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .hidden-filters-dropdown.active {
+      display: flex;
+    }
+    .clear-all {
+      background: none;
+      border: none;
+      color: #d8a776;
+      font-size: 15px;
+      cursor: pointer;
+      text-decoration: underline;
+      font-weight: 500;
+      align-self: flex-start;
+      white-space: nowrap;
+      margin-top: 10px;
+    }
+
+    /* APP CARD layout */
+    .app-card {
+       display: flex;
+  width: 100%;
+  /* min-height: 150vh;  REMOVE to avoid excess space */
+  padding: 20px 40px;
+  gap: 32px;
+  box-sizing: border-box;
+  flex: 1 1 auto;             /* let it grow/shrink to available space */
+    }
+    .sidebars-stack {
+      display: flex; flex-direction: column; gap: 24px; min-width: 260px;
+      max-height: 150vh; flex-shrink: 0;
+    }
+    .sidebar-outer {
+        height: 850px;
+        width: 260px;
+        background: #fafafa;
+        box-shadow: 0 2px 16px rgba(0,0,0,0.06);
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        margin-bottom: -10px;
+    }
+    .sidebar-inner {
+      background: inherit;
+      border-radius: inherit;
+      height: 100%;
+      overflow-y: auto;
+      overflow-x: hidden;
+      padding: 24px 24px 24px 30px;
+    }
+    .sidebar-title {
+      font-size: 18px;
+      font-weight: 700;
+      margin-bottom: 20px;
+      color: #102E50;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      text-align: left;
+      padding-left: 6px;
+    }
+    .filter-group {
+      margin-bottom: 20px;
+    }
+    .filter-label {
+      color: #b99e04;
+      font-weight: 600;
+      font-size: 15px;
+      margin-bottom: 12px;
+      display: block;
+    }
+    .filter-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+      cursor: pointer;
+    }
+    .filter-item input[type="checkbox"] {
+      accent-color: #1B6214;
+      cursor: pointer;
+      transform: scale(1.1);
+    }
+    .filter-item label {
+      cursor: pointer;
+      font-weight: 500;
+      color: #263A29;
+    }
+    .filter-item input[type="checkbox"]:checked + label {
+      color: #1B6214;
+      font-weight: 700;
+    }
+   
+    input[type="range"] {
+      width: 85%;
+      margin-top: 6px;
+    }
+    .range-values {
+      color: #8ba98e;
+      display: flex;
+      justify-content: space-between;
+      font-size: 14px;
+      margin: 4px 0 0 4px;
+    }
+    .star {
+      color: gold;
+      font-size: 15px;
+      margin-right: 4px;
+      vertical-align: middle;
+    }
+    .products-header-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+      padding: 0 10px;
+      flex-wrap: wrap;
+    }
+    .products-header-bar div select {
+      padding: 4px 10px;
+      border: 1px solid #bbb;
+      border-radius: 4px;
+    }
+    .products-header-bar div button {
+      background: none;
+      border: none;
+      cursor: pointer;
+      font-size: 20px;
+      padding: 2px 8px;
+    }
+    .main-area {
+      flex: 1;
+      padding: 10px;
+      background: var(--bg1);
+      min-height: 90vh;
+      overflow-x: hidden;
+      align-self: stretch;
+    }
+    .cards-container {
+      width: 100%;
+      max-width: 1300px;
+      margin: 0 auto;
+      padding: 40px 0;
+      background: transparent;
+    }
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 28px;
+      max-width: 1300px;
+      margin: auto;
+      padding: 0 16px;
+      box-sizing: border-box;
+    }
+    .card {
+      background: var(--card-bg);
+      border-radius: 12px;
+      box-shadow: var(--soft-shadow);
+      overflow: hidden;
+      padding: 12px;
+      position: relative;
+      border: 2px solid transparent;
+      transition: box-shadow 220ms ease, border-color 220ms ease;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .card:hover {
+      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.18);
+      border-color: #102E50;
+    }
+    .card:focus-within,
+    .card:focus {
+      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.18);
+      border-color: #102E50;
+      outline: none;
+    }
+    .card img.img-wrap {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      border-radius: 8px 8px 0 0;
+      display: block;
+      margin-bottom: 12px;
+    }
+    .card-badge {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: rgb(60, 173, 60);
+      color: #fff;
+      padding: 4px 8px;
+      font-size: 12px;
+      border-radius: 6px;
+      z-index: 10;
+    }
+    .card-badge.new {
+      background: rgb(60, 173, 60);
+    }
+    .card-info {
+      margin-top: 0;
+      flex-grow: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .category {
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+    .product-title {
+      font-size: 16px;
+      margin: 0 0 8px;
+      font-weight: 600;
+      color: #102e50;
+    }
+    .rating {
+      font-size: 14px;
+      margin-bottom: 6px;
+      color: #333;
+    }
+    .rating .count {
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .card .add-btn {
+      margin-left: 12px;
+    }
+    .price-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 0;
+      justify-content: space-between;
+    }
+    .price-labels {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .price {
+      font-weight: 600;
+      font-size: 18px;
+      color: var(--card-accent);
+    }
+    .old-price {
+      font-size: 14px;
+      color: var(--muted);
+      text-decoration: line-through;
+    }
+    .add-btn {
+      background: var(--card-accent);
+      color: #fff;
+      border: none;
+      padding: 10px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 700;
+      transition: background 0.3s;
+      align-self: flex-start;
+    }
+    .add-btn:hover {
+      background: #e66d23;
+    }
+    .pagination-controls {
+      margin-top: 50px !important;
+      margin: 30px 0 0 0;
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      align-items: center;
+      font-size: 18px;
+    }
+    .pagination-btn {
+      background: var(--nav-accent);
+      border: none;
+      border-radius: 6px;
+      padding: 6px 16px;
+      color: #fff;
+      font-size: 18px;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+    .pagination-btn:disabled,
+    .pagination-btn.disabled {
+      background: #ccc;
+      color: #888;
+      cursor: default;
+    }
+    @media (max-width: 992px) {
+      .sidebars-stack {
+        flex-direction: column;
+        gap: 10px;
+      }
+      .sidebar-outer,
+      .sidebar-inner,
+      .sidebar-title {
+        width: 100%;
+        min-width: 0;
+        max-height: none;
+      }
+      .main-area {
+        margin-left: 0;
+        padding: 10px;
+        width: 100%;
+        min-height: auto;
+      }
+      .cards-grid {
+        grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+        padding: 0 10px;
+      }
+    }
+    footer {
+      background: #fff;
+      text-align: center;
+      padding: 20px;
+      margin-top: 40px;
+      border-top: 1px solid #ddd;
+      font-size: 14px;
+      max-width: 2000px;
+      color: var(--muted);
+    }
+    .img-hover-wrap {
+      position: relative;
+      width: 100%;
+    }
+    .hover-icons {
+      position: absolute;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 12px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s;
+    }
+    .img-hover-wrap:hover .hover-icons,
+    .card:hover .hover-icons {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .hover-icons button {
+      background: #fff;
+      color: #102E50;
+      border: none;
+      border-radius: 20%;
+      box-shadow: 0 3px 10px rgba(59, 130, 246, 0.11);
+      width: 28px;
+      height: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      cursor: pointer;
+      transition: background 0.18s, color 0.18s;
+    }
+    .hover-icons button:hover {
+      background: #bccff3;
+      transform: scale(1.1);
+    }
+  </style>
+</head>
+<body>
+  <div class="page-bg">
+    <header class="topbar" role="banner" aria-label="Primary header">
+      <div class="nav-logo">
+        <img src="http://localhost/DigitalStoreAbana/assets/images/logo.png" alt="Abana Logo" />
+        <span>AbanaPh</span>
+      </div>
+      <div class="searchwrap">
+        <input type="text" id="search-input" placeholder="Search products" aria-label="Search products" />
+        <button class="search-btn" title="Search">
+          <i class="fa fa-search"></i>
+        </button>
+      </div>
+      <div class="top-actions">
+        <button class="icon-btn cart-btn" title="cart" aria-label="Cart">
+          <svg viewBox="0 0 24 24">
+            <path d="M3 3h2l1 12h12l1-7H8"
+              stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+          </svg>
+          <span class="badge">6</span>
+        </button>
+        
+        <button class="icon-btn" title="favorites" aria-label="Favorites">
+          <i class="fa-regular fa-heart" style="font-size:20px;"></i>
+        </button>
+        <button class="icon-btn" title="notifications" aria-label="Notifications">
+          <i class="fa-regular fa-bell" style="font-size:20px;"></i>
+        </button>
+        
+        <div class="avatar">
+          <a href="#"><i class="fa-solid fa-user"></i></a>
+        </div>
+      </div>
+    </header>
+    <div class="container">
+      <div class="main-menu-bar">
+        <div class="dropdown">
+          <button class="menu-btn">
+            <i class="fa fa-th-large"></i> Browse All Categories <i class="fa fa-chevron-down"></i>
+          </button>
+          <div class="dropdown-content">
+            <a href="#">Fruits</a>
+            <a href="#">Vegetables</a>
+            <a href="#">Dairy</a>
+            <a href="#">Snacks</a>
+          </div>
+        </div>
+        <div class="menu-links-right">
+          <a href="#" class="menu-link">Home</a>
+          <a href="#" class="menu-link active">Shop</a>
+          <a href="#" class="menu-link">About</a>
+          <a href="#" class="menu-link">Contact</a>
+        </div>
+      </div>
+      <div class="page-header">
+        <h1>Shop</h1>
+        <nav class="breadcrumb">
+        </nav>
+      </div>
+      <div class="app-card">
+        <div class="sidebars-stack">
+          <aside class="sidebar-outer">
+            <div class="sidebar-inner">
+              <h3 class="sidebar-title">Product Categories</h3>
+              <nav class="categories">
+                <div class="filter-group">
+                  <label class="filter-label">Categories</label>
+                  <div class="filter-item">
+                    <input type="checkbox" id="skin-care" value="Skin Care" />
+                    <label for="skin-care">Skin Care</label>
+                  </div>
+                  <div class="filter-item">
+                    <input type="checkbox" id="makeup" value="Makeup" />
+                    <label for="makeup">Makeup</label>
+                  </div>
+                  <div class="filter-item">
+                    <input type="checkbox" id="hair-care" value="Hair Care" />
+                    <label for="hair-care">Hair Care</label>
+                  </div>
+                  <div class="filter-item">
+                    <input type="checkbox" id="fragrances" value="Fragrances" />
+                    <label for="fragrances">Fragrances</label>
+                  </div>
+                  <div class="filter-item">
+                    <input type="checkbox" id="nail-care" value="Nail Care" />
+                    <label for="nail-care">Nail Care</label>
+                  </div>
+                  <div class="filter-item">
+                    <input type="checkbox" id="body-care" value="Body Care" />
+                    <label for="body-care">Body Care</label>
+                  </div>
+                  <div class="filter-item">
+                    <input type="checkbox" id="body-care-2" value="Body Care" />
+                    <label for="body-care-2">Body Care</label>
+                  </div>
+                  <div class="filter-item">
+                    <input type="checkbox" id="body-care-3" value="Body Care" />
+                    <label for="body-care-3">Body Care</label>
+                  </div>
+                </div>
+                <div class="filter-group">
+                  <label class="filter-label">Price</label>
+                  <input type="range" id="price-range" min="100" max="1000" step="1" value="1000" />
+                  <div class="range-values">
+                    <span>₱100</span>
+                    <span id="current-price">₱1000</span>
+                  </div>
+                </div>
+              </nav>
+            </div>
+          </aside>
+          <aside class="sidebar-outer">
+            <div class="sidebar-inner">
+              <h3 class="sidebar-title">By Brand</h3>
+              <nav>
+                <div class="filter-group">
+                  <label class="filter-label">Brand</label>
+                  <div class="filter-item">
+                    <input type="checkbox" id="brand-abc" value="ABC" />
+                    <label for="brand-abc">ABC</label>
+                  </div>
+                  <div class="filter-item">
+                    <input type="checkbox" id="brand-def" value="DEF" />
+                    <label for="brand-def">DEF</label>
+                  </div>
+                  <div class="filter-item">
+                    <input type="checkbox" id="brand-ghi" value="GHI" />
+                    <label for="brand-ghi">GHI</label>
+                  </div>
+                  <div class="filter-item">
+                    <input type="checkbox" id="brand-jkl" value="JKL" />
+                    <label for="brand-jkl">JKL</label>
+                  </div>
+                  <div class="filter-item">
+                    <input type="checkbox" id="brand-mno" value="MNO" />
+                    <label for="brand-mno">MNO</label>
+                  </div>
+                  <div class="filter-item">
+                    <input type="checkbox" id="brand-mno-2" value="MNO" />
+                    <label for="brand-mno-2">MNO</label>
+                  </div>
+                  <div class="filter-item">
+                    <input type="checkbox" id="brand-mno-3" value="MNO" />
+                    <label for="brand-mno-3">MNO</label>
+                  </div>
+                  <div class="filter-item">
+                    <input type="checkbox" id="brand-mno-4" value="MNO" />
+                    <label for="brand-mno-4">MNO</label>
+                  </div>
+                </div>
+              </nav>
+            </div>
+          </aside>
+          <aside class="sidebar-outer">
+            <div class="sidebar-inner">
+              <h3 class="sidebar-title">Reviews</h3>
+              <nav>
+                <div class="filter-group">
+                  <label class="filter-label">Review</label>
+                  <div class="filter-item">
+                    <input type="checkbox" id="star-5" value="5" />
+                    <label for="star-5"><span class="star">★★★★★</span> 5 Star</label>
+                  </div>
+                  <div class="filter-item">
+                    <input type="checkbox" id="star-4" value="4" />
+                    <label for="star-4"><span class="star">★★★★</span> 4 Star</label>
+                  </div>
+                  <div class="filter-item">
+                    <input type="checkbox" id="star-3" value="3" />
+                    <label for="star-3"><span class="star">★★★</span> 3 Star</label>
+                  </div>
+                  <div class="filter-item">
+                    <input type="checkbox" id="star-2" value="2" />
+                    <label for="star-2"><span class="star">★★</span> 2 Star</label>
+                  </div>
+                  <div class="filter-item">
+                    <input type="checkbox" id="star-1" value="1" />
+                    <label for="star-1"><span class="star">★</span> 1 Star</label>
+                  </div>
+                </div>
+              </nav>
+            </div>
+          </aside>
+        </div>
+        <main class="main-area">
+          <div class="products-header-bar">
+            <div><span id="product-count"><strong>0</strong> Products found</span></div>
+            <div style="display: flex; align-items: center; gap: 18px;">
+              <label>
+                <select id="sort-select">
+                  <option value="latest">Sort by latest</option>
+                  <option value="lowest">Lowest price</option>
+                  <option value="highest">Highest price</option>
+                </select>
+              </label>
+              <label>
+                <select id="promotions-select">
+                  <option value="">All Promotions</option>
+                  <option value="New">New Arrivals</option>
+                  <option value="Best">Best Sellers</option>
+                  <option value="Sale">On Sale</option>
+                </select>
+              </label>
+              <label>
+                <select id="availability-select">
+                  <option value="">All Availability</option>
+                  <option value="In Stock">In Stock</option>
+                  <option value="Out of Stock">Out of Stock</option>
+                </select>
+              </label>
+            </div>
+          </div>
+
+          <div class="active-filter-bar">
+            <div id="active-filters-row">
+              <span class="af-label">Active Filter</span>
+              <div id="active-filters"></div>
+              <button id="toggle-hidden-filters" class="filter-toggle-button" style="display:none;" aria-haspopup="listbox" aria-expanded="false">+ More</button>
+            </div>
+            <button id="clear-filters" class="clear-all">Clear All</button>
+            <div id="hidden-filters-dropdown" class="hidden-filters-dropdown" role="listbox" aria-label="More active filters"></div>
+          </div>
+
+          <section class="cards-grid"></section>
+          <div class="pagination-controls"></div>
+        </main>
+      </div>
+
+      <footer>
+        <p>© 2025 Abana Digital Store. All rights reserved.</p>
+      </footer>
+
+    </div>
+  </div>
+
+  <script>
+  function getProductsPerPage() {
+    if (window.innerWidth < 500) return 2;
+    if (window.innerWidth < 900) return 2;
+    if (window.innerWidth < 1050) return 4;
+    if (window.innerWidth < 1100) return 6;
+    if (window.innerWidth < 1300) return 6;
+    if (window.innerWidth < 1600) return 8;
+    if (window.innerWidth < 1500) return 8;
+    if (window.innerWidth < 2000) return 15;
+    return 20;
+}
+
+let PRODUCTS_PER_PAGE = getProductsPerPage();
+window.addEventListener('resize', () => {
+    PRODUCTS_PER_PAGE = getProductsPerPage();
+    currentPage = 1;
+    renderProducts(currentFilteredProducts);
+});
+
+let currentPage = 1;
+let currentFilteredProducts = [];
+
+const products = [
+    { id: 1, name: "Hydrating Facial Cleanser", price: 180, oldPrice: 240, category: 'Skin Care', skinType: ["All"], rating: 4, reviews: 149, promotion: ["Sale"], availability: "In Stock", badge: "Sale", badgeClass: "", brand: "ABC", image: "im1.jpg" },
+    { id: 2, name: "Wireless Headphones", price: 590, oldPrice: 890, category: 'Electronics', skinType: ["All"], rating: 5, reviews: 320, promotion: ["New"], availability: "In Stock", badge: "New", badgeClass: "new", brand: "DEF", image: "im3.jpg" },
+    { id: 3, name: "Leather Handbag", price: 750, oldPrice: 900, category: 'Fashion', skinType: ["All"], rating: 4, reviews: 87, promotion: [], availability: "In Stock", badge: "", brand: "GHI", image: "im2.jpg" },
+    { id: 4, name: "Modern Chair", price: 850, oldPrice: 1000, category: 'Home Design', skinType: ["All"], rating: 3, reviews: 42, promotion: ["Sale"], availability: "Out of Stock", badge: "-15%", badgeClass: "", brand: "DEF", image: "im4.jpg" },
+    { id: 5, name: "Mikup", price: 600, oldPrice: 1000, category: 'Makeup', skinType: ["All"], rating: 5, reviews: 3, promotion: ["Sale", "Best"], availability: "In Stock", badge: "-15%", badgeClass: "sale", brand: "ABC", image: "vegi.jpg" },
+    { id: 6, name: "Modern Chair", price: 850, oldPrice: 1000, category: 'Home Design', skinType: ["All"], rating: 3, reviews: 42, promotion: ["Sale"], availability: "Out of Stock", badge: "-15%", badgeClass: "", brand: "DEF", image: "im4.jpg" },
+    { id: 7, name: "Modern Chair", price: 850, oldPrice: 1000, category: 'Home Design', skinType: ["All"], rating: 3, reviews: 42, promotion: ["Sale"], availability: "Out of Stock", badge: "-15%", badgeClass: "", brand: "DEF", image: "im4.jpg" },
+    { id: 8, name: "Modern Chair", price: 850, oldPrice: 1000, category: 'Home Design', skinType: ["All"], rating: 3, reviews: 42, promotion: ["Sale"], availability: "Out of Stock", badge: "-15%", badgeClass: "", brand: "DEF", image: "im4.jpg" },
+    { id: 9, name: "Modern Chair", price: 850, oldPrice: 1000, category: 'Home Design', skinType: ["All"], rating: 3, reviews: 42, promotion: ["Sale"], availability: "Out of Stock", badge: "-15%", badgeClass: "", brand: "DEF", image: "im4.jpg" },
+    { id: 10, name: "Modern Chair", price: 850, oldPrice: 1000, category: 'Home Design', skinType: ["All"], rating: 3, reviews: 42, promotion: ["Sale"], availability: "Out of Stock", badge: "-15%", badgeClass: "", brand: "DEF", image: "im4.jpg" },
+    { id: 11, name: "Modern Chair", price: 850, oldPrice: 1000, category: 'Home Design', skinType: ["All"], rating: 3, reviews: 42, promotion: ["Sale"], availability: "Out of Stock", badge: "-15%", badgeClass: "", brand: "DEF", image: "im4.jpg" },
+    { id: 12, name: "Modern Chair", price: 850, oldPrice: 1000, category: 'Home Design', skinType: ["All"], rating: 3, reviews: 42, promotion: ["Sale"], availability: "Out of Stock", badge: "-15%", badgeClass: "", brand: "DEF", image: "im4.jpg" },
+    { id: 13, name: "Modern Chair", price: 850, oldPrice: 1000, category: 'Home Design', skinType: ["All"], rating: 3, reviews: 42, promotion: ["Sale"], availability: "Out of Stock", badge: "-15%", badgeClass: "", brand: "DEF", image: "im4.jpg" },
+    { id: 14, name: "Modern Chair", price: 850, oldPrice: 1000, category: 'Home Design', skinType: ["All"], rating: 3, reviews: 42, promotion: ["Sale"], availability: "Out of Stock", badge: "-15%", badgeClass: "", brand: "DEF", image: "im4.jpg" },
+    { id: 15, name: "Modern Chair", price: 850, oldPrice: 1000, category: 'Home Design', skinType: ["All"], rating: 3, reviews: 42, promotion: ["Sale"], availability: "Out of Stock", badge: "-15%", badgeClass: "", brand: "DEF", image: "im4.jpg" },
+    { id: 16, name: "Modern Chair", price: 850, oldPrice: 1000, category: 'Home Design', skinType: ["All"], rating: 3, reviews: 42, promotion: ["Sale"], availability: "Out of Stock", badge: "-15%", badgeClass: "", brand: "DEF", image: "im4.jpg" },
+    { id: 17, name: "Modern Chair", price: 850, oldPrice: 1000, category: 'Home Design', skinType: ["All"], rating: 3, reviews: 42, promotion: ["Sale"], availability: "Out of Stock", badge: "-15%", badgeClass: "", brand: "DEF", image: "im4.jpg" },
+    { id: 18, name: "Modern Chair", price: 850, oldPrice: 1000, category: 'Home Design', skinType: ["All"], rating: 3, reviews: 42, promotion: ["Sale"], availability: "Out of Stock", badge: "-15%", badgeClass: "", brand: "DEF", image: "im4.jpg" },
+    { id: 19, name: "Modern Chair", price: 850, oldPrice: 1000, category: 'Home Design', skinType: ["All"], rating: 3, reviews: 42, promotion: ["Sale"], availability: "Out of Stock", badge: "-15%", badgeClass: "", brand: "DEF", image: "im4.jpg" },
+    { id: 20, name: "Modern Chair", price: 850, oldPrice: 1000, category: 'Home Design', skinType: ["All"], rating: 3, reviews: 42, promotion: ["Sale"], availability: "Out of Stock", badge: "-15%", badgeClass: "", brand: "DEF", image: "im4.jpg" }
+];
+
+const productGrid = document.querySelector('.cards-grid');
+const paginationControls = document.querySelector('.pagination-controls');
+const checkboxes = document.querySelectorAll('input[type="checkbox"]');
+const priceRange = document.getElementById('price-range');
+const searchInput = document.getElementById('search-input');
+const currentPriceSpan = document.getElementById('current-price');
+const productCount = document.getElementById('product-count');
+const sortSelect = document.getElementById('sort-select');
+const promotionsSelect = document.getElementById('promotions-select');
+const availabilitySelect = document.getElementById('availability-select');
+const activeFiltersWrap = document.getElementById('active-filters');
+const toggleHiddenBtn = document.getElementById('toggle-hidden-filters');
+const hiddenDropdown = document.getElementById('hidden-filters-dropdown');
+const activeRow = document.getElementById('active-filters-row');
+
+// Track active filters order: most recent (last clicked) first
+const activeFilterOrder = [];
+let moreDropdownOpen = false;
+
+// Update activeFilterOrder when a filter is clicked/changed
+function updateActiveFilterOrder(key) {
+    const idx = activeFilterOrder.indexOf(key);
+    if (idx !== -1) activeFilterOrder.splice(idx, 1);
+    activeFilterOrder.unshift(key);
+}
+
+function renderStars(rating) {
+    let stars = '';
+    for (let i = 0; i < 5; i++) {
+        stars += (i < Math.floor(rating)) ? '★' : '☆';
+    }
+    return stars;
+}
+
+function renderProducts(productsArr) {
+    productGrid.innerHTML = '';
+    if (productsArr.length === 0) {
+        productGrid.innerHTML = '<p>No products found with current filter.</p>';
+        paginationControls.innerHTML = '';
+        return;
+    }
+    const startIndex = (currentPage - 1) * PRODUCTS_PER_PAGE;
+    const endIndex = startIndex + PRODUCTS_PER_PAGE;
+    const paginatedProducts = productsArr.slice(startIndex, endIndex);
+
+    paginatedProducts.forEach(p => {
+        const card = document.createElement('article');
+        card.className = 'card';
+        card.innerHTML = `
+            ${p.badge ? `<div class="card-badge ${p.badgeClass}">${p.badge}</div>` : ''}
+            <div class="img-hover-wrap">
+                <img src="${p.image}" alt="${p.name}" class="img-wrap" />
+                <div class="hover-icons">
+                    <button title="Quick View" class="icon-eye"><i class="fa-regular fa-eye"></i></button>
+                    <button title="Wishlist" class="icon-heart"><i class="fa-regular fa-heart"></i></button>
+                </div>
+            </div>
+            <div class="card-info">
+                <p class="category">${p.category}</p>
+                <h3 class="product-title">${p.name}</h3>
+                <p><strong>Brand:</strong> ${p.brand}</p>
+                <div class="rating"><span class="star">${renderStars(p.rating)}</span> <span class="count">(${p.reviews})</span></div>
+                <div class="price-row">
+                    <div class="price-labels">
+                        <span class="price">₱${p.price}</span>
+                        ${p.oldPrice ? `<span class="old-price">₱${p.oldPrice}</span>` : ''}
+                    </div>
+                    <button class="add-btn"><span>+</span> Add</button>
+                </div>
+            </div>
+        `;
+        productGrid.appendChild(card);
+    });
+
+    renderPaginationControls(productsArr.length);
+}
+
+function renderPaginationControls(totalProducts) {
+    paginationControls.innerHTML = '';
+    const totalPages = Math.ceil(totalProducts / PRODUCTS_PER_PAGE);
+    if (totalPages <= 1) return;
+
+    const prevBtn = document.createElement('button');
+    prevBtn.className = 'pagination-btn';
+    prevBtn.textContent = 'Prev';
+    prevBtn.disabled = currentPage === 1;
+    prevBtn.addEventListener('click', () => {
+        if (currentPage > 1) {
+            currentPage--;
+            renderProducts(currentFilteredProducts);
+        }
+    });
+    paginationControls.appendChild(prevBtn);
+
+    let windowSize = 5;
+    let startPage = Math.max(1, currentPage - Math.floor(windowSize / 2));
+    let endPage = startPage + windowSize - 1;
+    if (endPage > totalPages) {
+        endPage = totalPages;
+        startPage = Math.max(1, endPage - windowSize + 1);
+    }
+    for (let i = startPage; i <= endPage; i++) {
+        const pageBtn = document.createElement('button');
+        pageBtn.className = 'pagination-btn';
+        pageBtn.textContent = i;
+        if (i === currentPage) {
+            pageBtn.disabled = true;
+            pageBtn.classList.add('disabled');
+        }
+        pageBtn.addEventListener('click', () => {
+            currentPage = i;
+            renderProducts(currentFilteredProducts);
+        });
+        paginationControls.appendChild(pageBtn);
+    }
+    const nextBtn = document.createElement('button');
+    nextBtn.className = 'pagination-btn';
+    nextBtn.textContent = 'Next';
+    nextBtn.disabled = currentPage === totalPages;
+    nextBtn.addEventListener('click', () => {
+        if (currentPage < totalPages) {
+            currentPage++;
+            renderProducts(currentFilteredProducts);
+        }
+    });
+    paginationControls.appendChild(nextBtn);
+}
+
+function filterProducts() {
+    const anyChecked = Array.from(checkboxes).some(chk => chk.checked);
+    const filters = {
+        categories: [],
+        skinTypes: [],
+        reviews: [],
+        promotions: [],
+        availability: [],
+        brands: [],
+        maxPrice: priceRange.value,
+        search: (searchInput.value || "").toLowerCase()
+    };
+    checkboxes.forEach(chk => {
+        if (chk.checked) {
+            if (['skin-care', 'makeup', 'hair-care', 'fragrances', 'nail-care', 'body-care', 'body-care-2', 'body-care-3'].includes(chk.id))
+                filters.categories.push(chk.value);
+            else if (['normal', 'oily', 'dry', 'combination', 'sensitive'].includes(chk.id))
+                filters.skinTypes.push(chk.value);
+            else if (chk.id.startsWith('star-'))
+                filters.reviews.push(parseInt(chk.value));
+            else if (['new-arrivals', 'best-sellers', 'on-sale'].includes(chk.id))
+                filters.promotions.push(chk.value);
+            else if (['in-stock', 'out-stock'].includes(chk.id))
+                filters.availability.push(chk.value);
+            else if (chk.id.startsWith('brand-'))
+                filters.brands.push(chk.value);
+        }
+    });
+    if (promotionsSelect && promotionsSelect.value) {
+        if (promotionsSelect.value !== "") {
+            filters.promotions.push(promotionsSelect.value);
+        }
+    }
+    if (availabilitySelect && availabilitySelect.value)
+        filters.availability.push(availabilitySelect.value);
+
+    let filtered = products.filter(p => {
+        if (anyChecked || promotionsSelect.value || availabilitySelect.value) {
+            if (filters.categories.length && !filters.categories.includes(p.category)) return false;
+            if (filters.skinTypes.length && !filters.skinTypes.some(st => p.skinType.includes(st) || st === "All")) return false;
+            if (filters.reviews.length && !filters.reviews.includes(Math.floor(p.rating))) return false;
+            if (filters.promotions.length && !filters.promotions.some(pr => p.promotion.includes(pr))) return false;
+            if (filters.availability.length && !filters.availability.includes(p.availability)) return false;
+            if (filters.brands.length && !filters.brands.includes(p.brand)) return false;
+        }
+        if (p.price > filters.maxPrice) return false;
+        if (filters.search && !p.name.toLowerCase().includes(filters.search)) return false;
+        return true;
+    });
+    if (sortSelect) {
+        if (sortSelect.value === "lowest") filtered.sort((a, b) => a.price - b.price);
+        if (sortSelect.value === "highest") filtered.sort((a, b) => b.price - a.price);
+    }
+    currentFilteredProducts = filtered;
+    currentPage = 1;
+    renderProducts(filtered);
+
+    if (productCount) productCount.innerHTML = `<strong>${filtered.length}</strong> Products found`;
+}
+
+function filterListener(event) {
+    const target = event.target;
+    let key = null;
+
+    if (target.type === 'checkbox' && target.checked) {
+        if (['skin-care', 'makeup', 'hair-care', 'fragrances', 'nail-care', 'body-care', 'body-care-2', 'body-care-3'].includes(target.id)) {
+            key = `cat:${target.value}`;
+        } else if (['normal', 'oily', 'dry', 'combination', 'sensitive'].includes(target.id)) {
+            key = `skin:${target.value}`;
+        } else if (target.id.startsWith('star-')) {
+            key = `rev:${target.value}`;
+        } else if (['new-arrivals', 'best-sellers', 'on-sale'].includes(target.id)) {
+            key = `promo:${target.value}`;
+        } else if (['in-stock', 'out-stock'].includes(target.id)) {
+            key = `avail:${target.value}`;
+        } else if (target.id.startsWith('brand-')) {
+            key = `brand:${target.value}`;
+        }
+    } else if (target.matches('select#promotions-select') && target.value) {
+        key = `promoSel:${target.value}`;
+    } else if (target.matches('select#availability-select') && target.value) {
+        key = `availSel:${target.value}`;
+    } else if (target.matches('input#price-range')) {
+        if (Number(target.value) < Number(target.max)) {
+            key = `price<=${target.value}`;
+        }
+    } else if (target.matches('input#search-input')) {
+        if (target.value.trim().length > 0) {
+            key = `q:${target.value.trim()}`;
+        }
+    }
+
+    if (key) {
+        updateActiveFilterOrder(key);
+    }
+
+    filterProducts();
+    renderActiveFilters();
+    bindFilterEvents();
+}
+
+function priceInputListener(event) {
+    currentPriceSpan.textContent = `₱${event.target.value}`;
+    filterProducts();
+    renderActiveFilters();
+    bindFilterEvents();
+}
+
+function bindFilterEvents() {
+    checkboxes.forEach(chk => {
+        chk.removeEventListener('change', filterListener);
+        chk.addEventListener('change', filterListener);
+    });
+    priceRange.removeEventListener('input', priceInputListener);
+    priceRange.addEventListener('input', priceInputListener);
+    searchInput.removeEventListener('input', filterListener);
+    searchInput.addEventListener('input', filterListener);
+    if (sortSelect) {
+        sortSelect.removeEventListener('change', filterListener);
+        sortSelect.addEventListener('change', filterListener);
+    }
+    if (promotionsSelect) {
+        promotionsSelect.removeEventListener('change', filterListener);
+        promotionsSelect.addEventListener('change', filterListener);
+    }
+    if (availabilitySelect) {
+        availabilitySelect.removeEventListener('change', filterListener);
+        availabilitySelect.addEventListener('change', filterListener);
+    }
+}
+
+function getActiveFilterEntries() {
+    const entriesMap = new Map();
+
+    document.querySelectorAll('#skin-care,#makeup,#hair-care,#fragrances,#nail-care,#body-care,#body-care-2,#body-care-3')
+        .forEach(chk => {
+            if (chk.checked) entriesMap.set(`cat:${chk.value}`, { key: `cat:${chk.value}`, label: chk.value, uncheck: () => { chk.checked = false; } });
+        });
+    document.querySelectorAll('#normal,#oily,#dry,#combination,#sensitive')
+        .forEach(chk => {
+            if (chk.checked) entriesMap.set(`skin:${chk.value}`, { key: `skin:${chk.value}`, label: chk.value, uncheck: () => { chk.checked = false; } });
+        });
+    document.querySelectorAll('input[id^="star-"]')
+        .forEach(chk => {
+            if (chk.checked) entriesMap.set(`rev:${chk.value}`, { key: `rev:${chk.value}`, label: `${chk.value} Star`, uncheck: () => { chk.checked = false; } });
+        });
+    document.querySelectorAll('#new-arrivals,#best-sellers,#on-sale')
+        .forEach(chk => {
+            if (chk.checked) entriesMap.set(`promo:${chk.value}`, { key: `promo:${chk.value}`, label: chk.value, uncheck: () => { chk.checked = false; } });
+        });
+    document.querySelectorAll('#in-stock,#out-stock')
+        .forEach(chk => {
+            if (chk.checked) entriesMap.set(`avail:${chk.value}`, { key: `avail:${chk.value}`, label: chk.value, uncheck: () => { chk.checked = false; } });
+        });
+    document.querySelectorAll('input[type="checkbox"][id^="brand-"]')
+        .forEach(chk => {
+            if (chk.checked) entriesMap.set(`brand:${chk.value}`, { key: `brand:${chk.value}`, label: chk.value, uncheck: () => { chk.checked = false; } });
+        });
+    if (priceRange && Number(priceRange.value) < Number(priceRange.max)) {
+        entriesMap.set(`price<=${priceRange.value}`, {
+            key: `price<=${priceRange.value}`,
+            label: `≤ ₱${priceRange.value}`,
+            uncheck: () => {
+                priceRange.value = priceRange.max;
+                currentPriceSpan.textContent = `₱${priceRange.max}`;
+            }
+        });
+    }
+    if (promotionsSelect && promotionsSelect.value) {
+        entriesMap.set(`promoSel:${promotionsSelect.value}`, {
+            key: `promoSel:${promotionsSelect.value}`,
+            label: promotionsSelect.value,
+            uncheck: () => { promotionsSelect.value = ''; }
+        });
+    }
+    if (availabilitySelect && availabilitySelect.value) {
+        entriesMap.set(`availSel:${availabilitySelect.value}`, {
+            key: `availSel:${availabilitySelect.value}`,
+            label: availabilitySelect.value,
+            uncheck: () => { availabilitySelect.value = ''; }
+        });
+    }
+    if (searchInput && searchInput.value.trim().length) {
+        entriesMap.set(`q:${searchInput.value.trim()}`, {
+            key: `q:${searchInput.value.trim()}`,
+            label: `“${searchInput.value.trim()}”`,
+            uncheck: () => { searchInput.value = ''; }
+        });
+    }
+
+    // Order current entries by activeFilterOrder first, then new ones
+    const orderedEntries = [];
+    for (const key of activeFilterOrder) {
+        if (entriesMap.has(key)) {
+            orderedEntries.push(entriesMap.get(key));
+            entriesMap.delete(key);
+        }
+    }
+    for (const entry of entriesMap.values()) {
+        orderedEntries.push(entry);
+    }
+
+    // Keep activeFilterOrder in sync
+    activeFilterOrder.length = 0;
+    for (const entry of orderedEntries) {
+        activeFilterOrder.push(entry.key);
+    }
+    return orderedEntries;
+}
+
+function makeChip(entry) {
+    const chip = document.createElement('span');
+    chip.className = 'filter-chip';
+    chip.setAttribute('data-key', entry.key);
+    chip.textContent = entry.label;
+    const btn = document.createElement('button');
+    btn.className = 'remove-chip';
+    btn.type = 'button';
+    btn.setAttribute('aria-label', 'Remove filter');
+    btn.textContent = '×';
+    btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        entry.uncheck();
+        filterProducts();
+        renderActiveFilters();
+        bindFilterEvents();
+    });
+    chip.appendChild(btn);
+    return chip;
+}
+
+function makeDropdownItem(entry) {
+    const chip = document.createElement('span');
+    chip.className = 'filter-chip';
+    chip.setAttribute('data-key', entry.key);
+    chip.textContent = entry.label;
+    const btn = document.createElement('button');
+    btn.className = 'remove-chip';
+    btn.type = 'button';
+    btn.setAttribute('aria-label', 'Remove filter');
+    btn.textContent = '×';
+
+    btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        entry.uncheck();
+        filterProducts();
+        moreDropdownOpen = true;
+        renderActiveFilters();
+        bindFilterEvents();
+    });
+
+    chip.appendChild(btn);
+    return chip;
+}
+
+function renderActiveFilters() {
+    const entries = getActiveFilterEntries();
+    activeFiltersWrap.innerHTML = '';
+    hiddenDropdown.innerHTML = '';
+    toggleHiddenBtn.style.display = 'none';
+    hiddenDropdown.style.display = 'none';
+
+    const visible = entries.slice(0, 4);
+    const hidden = entries.slice(4);
+
+    visible.forEach(entry => {
+        activeFiltersWrap.appendChild(makeChip(entry));
+    });
+
+    if (hidden.length > 0) {
+        toggleHiddenBtn.style.display = 'inline-flex';
+        hidden.forEach(entry => {
+            hiddenDropdown.appendChild(makeDropdownItem(entry));
+        });
+        activeFiltersWrap.appendChild(toggleHiddenBtn);
+
+        toggleHiddenBtn.onclick = e => {
+            e.stopPropagation();
+            if (hiddenDropdown.style.display === 'flex') {
+                moreDropdownOpen = false;
+                hiddenDropdown.style.display = 'none';
+            } else {
+                moreDropdownOpen = true;
+                hiddenDropdown.style.display = 'flex';
+                setTimeout(() => {
+                    document.addEventListener('click', closeHiddenDropdown, { once: true });
+                }, 0);
+            }
+        };
+        function closeHiddenDropdown(event) {
+            if (!hiddenDropdown.contains(event.target) && event.target !== toggleHiddenBtn) {
+                moreDropdownOpen = false;
+                hiddenDropdown.style.display = 'none';
+            }
+        }
+
+        if (moreDropdownOpen && hidden.length > 0) {
+            hiddenDropdown.style.display = 'flex';
+            setTimeout(() => {
+                document.addEventListener('click', closeHiddenDropdown, { once: true });
+            }, 0);
+        }
+    } else {
+        moreDropdownOpen = false;
+        toggleHiddenBtn.onclick = null;
+    }
+    bindFilterEvents();
+}
+
+const clearBtn = document.getElementById('clear-filters');
+if (clearBtn) {
+    clearBtn.addEventListener('click', () => {
+        checkboxes.forEach(chk => { chk.checked = false; });
+        if (promotionsSelect) promotionsSelect.value = '';
+        if (availabilitySelect) availabilitySelect.value = '';
+        if (priceRange) {
+            priceRange.value = priceRange.max;
+            currentPriceSpan.textContent = `₱${priceRange.max}`;
+        }
+        if (searchInput) searchInput.value = '';
+        filterProducts();
+        renderActiveFilters();
+        bindFilterEvents();
+        if (hiddenDropdown) hiddenDropdown.style.display = 'none';
+    });
+}
+
+filterProducts();
+renderActiveFilters();
+bindFilterEvents();
+
+let resizeRaf = 0;
+window.addEventListener('resize', () => {
+    if (resizeRaf) cancelAnimationFrame(resizeRaf);
+    resizeRaf = requestAnimationFrame(renderActiveFilters);
+});
+
+  </script>
+</body>
+</html>

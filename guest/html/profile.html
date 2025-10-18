@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>User Profile - AbanaPh</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <link rel="icon" type="image/png" sizes="100x100" href="../assets/images/logo2.png" />
+  <style>
+    :root {
+      --bg1: #d5e0f1;
+      --card-bg: #fff;
+      --muted: #7a7d82;
+      --nav-accent: #b99e04;
+      --card-accent: #ff7b2c;
+      --soft-shadow: 0 18px 40px rgba(26,30,35,0.06);
+      --p: 'Poppins', sans-serif;
+      --profile-btn: #ff7539;
+      --profile-btn-hover: #eb6c27;
+      --profile-sidebar: #fff;
+      --topbar-height: 72px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { height: 100%; }
+    body {
+      font-family: var(--p);
+      background: var(--bg1);
+      color: var(--muted);
+      min-height: 100vh;
+    }
+    .page-bg {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+    .topbar { position: sticky; top: 0; left: 0; z-index: 1000; width: 100%; background-color: #102E50; padding: 10px 20px; display: flex; align-items: center; gap: 16px; height: var(--topbar-height); color: #fff;}
+    .nav-logo { display: flex; align-items: center; gap: 10px; flex: 0 0 auto;}
+    .nav-logo img { width: 100px; height: 100px; object-fit: cover;}
+    .nav-logo span { margin-left: -30px; font-size: 20px; font-weight: 700; color: var(--nav-accent);}
+    .searchwrap { flex: 1 1 auto; display: flex; justify-content: center; align-items: center;}
+    .searchwrap input { margin-left: -10px; width: 100%; max-width: 500px; padding: 12px 18px; border-radius: 28px 0 0 28px; border: none; background: #fff; font-size: 15px; outline: none;}
+    .search-btn { padding: 12.5px 15px; background-color: #dfdfdf; border: none; border-radius: 0 28px 28px 0; color: #000; cursor: pointer; font-size: 16px; display: flex; justify-content: center; align-items: center;}
+    .search-btn:hover { background-color: #8b8b8b; color: #fff;}
+    .top-actions { display: flex; align-items: center; gap: 10px;}
+    .icon-btn {
+      border: none; background: transparent; padding: 10px; border-radius: 12px;
+      cursor: pointer; position: relative; color: #fff;
+      transition: 0.3s ease, color 0.3s ease; 
+      display: flex; align-items: center; justify-content: center;
+    }
+    .icon-btn:hover { background: rgba(59,130,246,0.08); color: var(--nav-accent);}
+    .icon-btn svg,
+.icon-btn i {
+  height: 24px; 
+  width: 24px;  
+  display: inline-block;
+  vertical-align: middle;
+}
+.icon-btn.cart-btn svg {
+  width: 28px;
+  height: 28px;
+}
+    .icon-btn .badge {
+      position: absolute; right: 6px; top: 6px; background: var(--nav-accent);
+      color: #fff; border-radius: 999px; font-size: 11px; padding: 4px 6px; line-height: 1;
+    }
+    .avatar a { color: #fff; transition: color 0.3s ease; text-decoration: none;}
+    .avatar a:hover { color: var(--nav-accent);}
+    .avatar a i { font-size: 20px; }
+    .main-menu-bar {
+      position: sticky;
+      top: var(--topbar-height);
+      z-index: 999;
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 24px;
+      background: #fff;
+      border-bottom: 1px solid #eee;
+      margin-bottom: 30px;
+    }
+    .container { max-width: 1600px; margin: 0 auto; width: 100%; }
+    .dropdown { position: relative; display: inline-block;}
+    .menu-btn { margin-left: 20px; background: #102E50; color: #fffdfd; font-weight: 500; font-size: 15px; border: none; border-radius: 8px; display: flex; align-items: center; gap: 8px; padding: 10px 24px; cursor: pointer; transition: background 0.2s;}
+    .menu-btn:hover { background: #73869c; }
+    .menu-btn i { font-size: 18px; }
+    .dropdown-content { margin-left: 25px; display: none; position: absolute; background-color: #f1f1f1; min-width: 225px; box-shadow: 0 6px 12px rgba(0,0,0,0.15); border-radius: 6px; z-index: 1000; top: 100%; left: 0;}
+    .dropdown-content a { color: #262b35; padding: 12px 16px; text-decoration: none; display: block; font-size: 14px; font-weight: 500; transition: background-color 0.2s;}
+    .dropdown-content a:hover { background-color: #dfdfdf; }
+    .dropdown:hover .dropdown-content { display: block; }
+    .menu-links-right { display: flex; gap: 16px;}
+    .menu-link { color: #262b35; text-decoration: none; font-size: 15px; font-weight: 500; padding: 7px 18px; border-radius: 6px; transition: background 0.2s, color 0.2s;}
+    .menu-link.active, .menu-link:hover { color: #102E50; background: #e4e4e4;}
+
+    .amount-btn-flex {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .order-again-btn {
+      background: var(--profile-btn);
+      color: #fff;
+      border: none;
+      border-radius: 20px;
+      font-size: 15px;
+      padding: 7px 20px;
+      font-weight: 500;
+      margin-left: 10px;
+      margin-top: 0;
+      margin-bottom: 0;
+      cursor: pointer;
+      box-shadow: 0 4px 12px #ff75392c;
+      transition: background 0.18s;
+      display: inline-block;
+      vertical-align: middle;
+    }
+    .order-again-btn:hover {
+      background: var(--profile-btn-hover);
+    }
+
+    .profile-main-wrapper { display: flex; gap: 0; max-width: 1600px; margin: 0 auto 40px auto; background: transparent; }
+    .profile-sidebar { padding: 45px 0 0 0; width: 270px; background: var(--profile-sidebar); border-radius: 14px 0 0 14px; box-shadow: 0 0 0 rgba(0,0,0,0.0); display: flex; flex-direction: column; align-items: flex-end; border-right: 1px solid #eee;}
+    .profile-sidebar-items { width: 100%; padding-left: 28px;}
+    .profile-photo-block-sidebar { display: flex; flex-direction: column; align-items: center; margin-bottom: 20px; }
+    .profile-img-wrap-sidebar { position: relative; width: 60px; height: 60px; border-radius: 50%; background: #fff; box-shadow: 0 2px 12px rgba(0,0,0,0.06); margin-bottom: 4px; display: flex; align-items: center; justify-content: center; overflow: hidden;}
+    .profile-img-wrap-sidebar img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; display: none;}
+    .fa-user-circle-sidebar { font-size: 50px; color: #dadada; }
+    .profile-sidebar-name { font-size: 16px; margin-top: 4px; font-weight: bold; color: #222; text-align: center; }
+    .profile-sidebar-location { font-size: 13px; color: #999; text-align: center; }
+    .profile-sidebar-list { list-style: none; padding: 0; margin-bottom: 50px;}
+    .profile-sidebar-list li { display: flex; align-items: center; gap: 13px; font-size: 17px; padding: 14px 0; color: #a7a7ab; cursor: pointer; transition: color 0.2s, border-color 0.2s, background 0.2s;}
+    .profile-sidebar-list li.active, .profile-sidebar-list li:hover { color: #222; border-left: 4px solid var(--card-accent); background: #f7fafc; border: none; }
+    .profile-sidebar-list li i { font-size: 19px; width: 28px; color: #a7a7ab; transition: color 0.2s;}
+    .profile-sidebar-list li.active i, .profile-sidebar-list li:hover i { color: var(--card-accent);}
+    .profile-sidebar-logout { color: #ff4a3c; font-size: 17px; margin: 60px 0 0 28px; cursor: pointer; display: flex; align-items: center; gap: 9px; transition: color 0.2s;}
+    .profile-sidebar-logout:hover { color: #e13a24; }
+    .profile-content-main {
+      flex: 1 1 0;
+      padding: 60px 80px 0 80px;
+      border-radius: 0 14px 14px 0;
+      background: #fff;
+      min-height: 800px;
+      height: 800px;
+      display: block;
+      overflow-y: auto;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+    .profile-content-main::-webkit-scrollbar {
+      display: none;
+    }
+    .profile-photo-block { display: flex; flex-direction: column; align-items: center; margin-bottom: 12px;}
+    .profile-img-wrap { position: relative; width: 102px; height: 102px; border-radius: 50%; background: #fff; box-shadow: 0 2px 12px rgba(0,0,0,0.06); margin-bottom: 8px; display: flex; align-items: center; justify-content: center; overflow: hidden;}
+    #profile-img { display: none; width: 100%; height: 100%; border-radius: 50%; object-fit: cover; position: absolute; top: 0; left: 0;}
+    .fa-user-circle { font-size: 86px; color: #dadada; }
+    .profile-img-edit { position: absolute; right: 6px; bottom: 11px; background: #ff7539; color: #fff; border-radius: 50%; width: 30px; height: 30px; display: flex; align-items: center; justify-content: center; border: 3px solid #fff; box-shadow: 0 2px 12px rgba(0,0,0,0.09); font-size: 18px; cursor: pointer; transition: background 0.2s;}
+    .profile-img-edit:hover { background: var(--profile-btn-hover);}
+    .profile-content-title { font-size: 24px; font-weight: bold; color: #222; text-align: center; margin-bottom: 3px; margin-top: 6px;}
+    .profile-content-location { text-align: center; font-size: 16px; color: #aaa; margin-bottom: 24px;}
+    .profile-form-table { width: 100%; display: flex; flex-wrap: wrap; gap: 24px 36px; justify-content: center; margin-bottom: 36px;}
+    .profile-form-group { flex: 1 1 240px; min-width: 220px; display: flex; flex-direction: column; margin-bottom: 12px;}
+    .profile-form-label { margin-bottom: 6px; font-size: 15px; font-weight: 500; color: #888;}
+    .profile-form-input { width: 100%; padding: 13px 14px; border: 1px solid #e0e3e7; border-radius: 8px; font-size: 16px; background: #f7fafd; color: #3d4d5f; font-weight: 500; outline: none; transition: border-color 0.2s;}
+    .profile-form-input:focus { border-color: #b99e04; }
+    .profile-form-action-row { display: flex; justify-content: center; margin-top: 22px; margin-bottom: 44px;}
+    .profile-save-btn { background: var(--profile-btn); color: #fff; border: none; border-radius: 18px; font-size: 18px; padding: 18px 72px; font-weight: 600; cursor: pointer; margin-top: 6px; transition: background 0.2s; box-shadow: 0 7px 26px #ff753933;}
+    .profile-save-btn:hover { background: var(--profile-btn-hover);}
+    .orders-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 24px;
+      background: #f7fafd;
+    }
+    .orders-table th, .orders-table td {
+      padding: 16px 22px;
+      text-align: left;
+      border-bottom: 1px solid #e0e3e7;
+      font-size: 1rem;
+      vertical-align: middle;
+    }
+    .orders-table th { background: #f3f6fb; font-weight: 600; }
+    .orders-table td img {
+      width: 80px;
+      height: 80px;
+      border-radius: 7px;
+      margin-bottom: 6px;
+      object-fit: cover;
+      display: block;
+      margin-left: auto;
+      margin-right: auto;
+      transition: width 0.2s, height 0.2s;
+    }
+    @media (max-width: 1100px) {
+      .container { max-width: 98vw; }
+      .profile-main-wrapper { flex-direction:column; max-width: 98vw;}
+      .profile-sidebar { width: 100%; flex-direction: row; padding: 28px 0 0 0; border-radius: 14px 14px 0 0; border-right: none; border-bottom: 1px solid #eee;}
+      .profile-content-main { padding: 36px 10px 12px 10px; border-radius: 0 0 14px 14px; min-height:400px; height:400px; }
+      .profile-form-table { flex-direction: column; }
+      .orders-table th, .orders-table td { font-size: 0.98rem; padding: 10px 7px; }
+      .orders-table td img { width: 60px; height: 60px; }
+    }
+    footer { background: #fff; text-align: center; padding: 20px; border-top: 1px solid #ddd; font-size: 14px; color: var(--muted); width: 100%; margin-top: auto; }
+  </style>
+</head>
+<body>
+<div class="page-bg">
+  <main>
+    <header class="topbar" role="banner" aria-label="Primary header">
+      <div class="nav-logo">
+        <img src="http://localhost/DigitalStoreAbana/assets/images/logo.png" alt="Abana Logo" />
+        <span>AbanaPh</span>
+      </div>
+      <div class="searchwrap">
+        <input type="text" id="search-input" placeholder="Search products" aria-label="Search products" />
+        <button class="search-btn" title="Search">
+          <i class="fa fa-search"></i>
+        </button>
+      </div>
+      <div class="top-actions">
+        <button class="icon-btn cart-btn" title="cart" aria-label="Cart">
+          <svg viewBox="0 0 24 24">
+            <path d="M3 3h2l1 12h12l1-7H8"
+              stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+          </svg>
+          <span class="badge">6</span>
+        </button>
+        
+        <button class="icon-btn" title="favorites" aria-label="Favorites">
+          <i class="fa-regular fa-heart" style="font-size:20px;"></i>
+        </button>
+        <button class="icon-btn" title="notifications" aria-label="Notifications">
+          <i class="fa-regular fa-bell" style="font-size:20px;"></i>
+        </button>
+        
+        <div class="avatar">
+          <a href="#"><i class="fa-solid fa-user"></i></a>
+        </div>
+      </div>
+    </header>
+    <div class="main-menu-bar">
+      <div class="dropdown">
+        <button class="menu-btn">
+          <i class="fa fa-th-large"></i> Browse All Categories <i class="fa fa-chevron-down"></i>
+        </button>
+        <div class="dropdown-content">
+          <a href="#">Fruits</a>
+          <a href="#">Vegetables</a>
+          <a href="#">Dairy</a>
+          <a href="#">Snacks</a>
+        </div>
+      </div>
+      <div class="menu-links-right">
+        <a href="#" class="menu-link">Home</a>
+        <a href="#" class="menu-link">Shop</a>
+        <a href="#" class="menu-link">About</a>
+        <a href="#" class="menu-link">Contact</a>
+      </div>
+    </div>
+    <div class="container">
+      <div class="profile-main-wrapper">
+        <aside class="profile-sidebar">
+          <div class="profile-sidebar-items">
+            <div class="profile-photo-block-sidebar">
+              <div class="profile-img-wrap-sidebar">
+                <i id="profile-temp-icon-side" class="fa fa-user-circle fa-user-circle-sidebar"></i>
+                <img id="profile-img-side" alt="Profile Image"/>
+              </div>
+              <div class="profile-sidebar-name" id="profile-name-side">Sara Tancredi</div>
+              <div class="profile-sidebar-location" id="profile-location-side">New York, USA</div>
+            </div>
+            <ul class="profile-sidebar-list">
+              <li id="sidebar-userinfo" class="active"><i class="fa fa-user"></i>User info</li>
+              <li id="sidebar-orders"><i class="fa fa-box"></i>My Orders</li>
+              <li id="sidebar-accountsettings"><i class="fa fa-cog"></i>Account Settings</li>
+            </ul>
+            <div class="profile-sidebar-logout">
+              <i class="fa fa-sign-out"></i> Log out
+            </div>
+          </div>
+        </aside>
+        <section class="profile-content-main" id="profile-section">
+          <div class="profile-photo-block">
+            <div class="profile-img-wrap">
+              <i id="profile-temp-icon" class="fa fa-user-circle"></i>
+              <img id="profile-img" alt="Profile Image"/>
+              <input type="file" id="profile-img-input" accept="image/*" style="display:none" />
+              <button class="profile-img-edit" type="button" title="Change photo" onclick="document.getElementById('profile-img-input').click()">
+                <i class="fa fa-pencil"></i>
+              </button>
+            </div>
+            <div class="profile-content-title" id="profile-name">Sara Tancredi</div>
+            <div class="profile-content-location" id="profile-location">New York, USA</div>
+          </div>
+          <form id="profile-form" onsubmit="saveProfile(event)">
+            <div class="profile-form-table">
+              <div class="profile-form-group">
+                <label class="profile-form-label">Name</label>
+                <input class="profile-form-input" id="profile-input-name" type="text" value="Sara" />
+              </div>
+              <div class="profile-form-group">
+                <label class="profile-form-label">Full Name</label>
+                <input class="profile-form-input" id="profile-input-fullname" type="text" value="Tancredi" />
+              </div>
+              <div class="profile-form-group">
+                <label class="profile-form-label">Email Address</label>
+                <input class="profile-form-input" id="profile-input-email" type="email" value="SaraTancredi@gmail.com" />
+              </div>
+              <div class="profile-form-group">
+                <label class="profile-form-label">Phone Number</label>
+                <input class="profile-form-input" id="profile-input-phone" type="tel" value="(+98) 9123728167" />
+              </div>
+              <div class="profile-form-group">
+                <label class="profile-form-label">Location</label>
+                <input class="profile-form-input" id="profile-input-location" type="text" value="New York, USA" />
+              </div>
+              <div class="profile-form-group">
+                <label class="profile-form-label">Postal Code</label>
+                <input class="profile-form-input" id="profile-input-postal" type="text" value="23728167" />
+              </div>
+            </div>
+            <div class="profile-form-action-row">
+              <button class="profile-save-btn" type="submit">Save Changes</button>
+            </div>
+          </form>
+        </section>
+        <section class="profile-content-main" id="orders-section" style="display:none">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <h2>Your Orders</h2>
+            <div style="display:flex;gap:10px;">
+              <select id="order-status-filter">
+                <option value="all">All Status</option>
+                <option value="Processing">Processing</option>
+                <option value="Completed">Completed</option>
+                <option value="Cancel">Cancel</option>
+              </select>
+              <input type="date" id="order-date-filter">
+              <select id="order-sort-filter">
+                <option value="newest">Newest</option>
+                <option value="oldest">Oldest</option>
+              </select>
+            </div>
+          </div>
+          <table class="orders-table" id="orders-table">
+            <thead>
+              <tr>
+                <th>Product</th>
+                <th>Order</th>
+                <th>Date</th>
+                <th>Items</th>
+                <th>Status</th>
+                <th>Amount</th>
+              </tr>
+            </thead>
+            <tbody>
+              <!-- JS will fill rows here -->
+            </tbody>
+          </table>
+        </section>
+        <section class="profile-content-main" id="settings-section" style="display:none">
+          <h2>Account Settings</h2>
+          <form id="settings-form" style="margin-top: 36px;">
+         <div class="profile-form-table">
+            <div class="profile-form-group">
+              <label class="profile-form-label">Change Email</label>
+              <input class="profile-form-input" type="email" id="settings-email" value="SaraTancredi@gmail.com" />
+            </div>
+            <div class="profile-form-group">
+              <label class="profile-form-label">Change Phone</label>
+              <input class="profile-form-input" type="tel" id="settings-phone" value="(+98) 9123728167" />
+            </div>
+            <div class="profile-form-group">
+              <label class="profile-form-label">Change Password</label>
+              <input class="profile-form-input" type="password" id="settings-password" placeholder="New password" />
+            </div>
+            <div class="profile-form-group">
+              <label class="profile-form-label">Confirm Password</label>
+              <input class="profile-form-input" type="password" id="settings-password-confirm" placeholder="Confirm password" />
+            </div>
+            <div class="profile-form-group">
+              <label class="profile-form-label">Notifications</label>
+              <div style="display:flex;gap:12px;">
+                <label><input type="checkbox" checked /> Order Updates</label>
+                <label><input type="checkbox" /> Promotions</label>
+                <label><input type="checkbox" checked /> Wishlist Alerts</label>
+              </div>
+            </div>
+          </div>
+          <div class="profile-form-action-row">
+            <button class="profile-save-btn" type="submit">Save Settings</button>
+            <button class="profile-save-btn" type="button" style="background:#e6492d;margin-left:16px;" onclick="deleteAccount()">Delete Account</button>
+          </div>
+        </form>
+      </section>
+    </div>
+  </div>
+</main>
+<footer>
+  <p>© 2025 Abana Digital Store. All rights reserved.</p>
+</footer>
+</div>
+<script>
+let latestProfileImgDataUrl = null; 
+let savedProfileImgDataUrl = null;
+
+function saveProfile(event) {
+  event.preventDefault();
+  let name = document.getElementById('profile-input-name').value;
+  let fullname = document.getElementById('profile-input-fullname').value;
+  let location = document.getElementById('profile-input-location').value;
+  document.getElementById('profile-name').textContent = name + " " + fullname;
+  document.getElementById('profile-location').textContent = location;
+  document.getElementById('profile-name-side').textContent = name + " " + fullname;
+  document.getElementById('profile-location-side').textContent = location;
+
+  if (latestProfileImgDataUrl) {
+    document.getElementById('profile-img-side').src = latestProfileImgDataUrl;
+    document.getElementById('profile-img-side').style.display = 'block';
+    document.getElementById('profile-temp-icon-side').style.display = 'none';
+    savedProfileImgDataUrl = latestProfileImgDataUrl;
+  }
+  alert("Profile saved!");
+}
+
+document.getElementById('profile-img-input').addEventListener('change', function(event) {
+  const input = event.target;
+  if (input.files && input.files[0]) {
+    const reader = new FileReader();
+    reader.onload = function(e) {
+      latestProfileImgDataUrl = e.target.result;
+      document.getElementById('profile-img').src = latestProfileImgDataUrl;
+      document.getElementById('profile-img').style.display = 'block';
+      document.getElementById('profile-temp-icon').style.display = 'none';
+    };
+    reader.readAsDataURL(input.files[0]);
+  }
+});
+
+window.addEventListener('DOMContentLoaded', () => {
+  if(savedProfileImgDataUrl) {
+    document.getElementById('profile-img-side').src = savedProfileImgDataUrl;
+    document.getElementById('profile-img-side').style.display = 'block';
+    document.getElementById('profile-temp-icon-side').style.display = 'none';
+  }
+});
+
+function showProfile() {
+  document.getElementById('orders-section').style.display = 'none';
+  document.getElementById('profile-section').style.display = 'block';
+  document.getElementById('settings-section').style.display = 'none';
+  document.getElementById('sidebar-userinfo').classList.add('active');
+  document.getElementById('sidebar-orders').classList.remove('active');
+  document.getElementById('sidebar-accountsettings').classList.remove('active');
+}
+function showOrders() {
+  document.getElementById('profile-section').style.display = 'none';
+  document.getElementById('orders-section').style.display = 'block';
+  document.getElementById('settings-section').style.display = 'none';
+  document.getElementById('sidebar-orders').classList.add('active');
+  document.getElementById('sidebar-userinfo').classList.remove('active');
+  document.getElementById('sidebar-accountsettings').classList.remove('active');
+}
+function showSettings() {
+  document.getElementById('profile-section').style.display = 'none';
+  document.getElementById('orders-section').style.display = 'none';
+  document.getElementById('settings-section').style.display = 'block';
+  document.getElementById('sidebar-accountsettings').classList.add('active');
+  document.getElementById('sidebar-orders').classList.remove('active');
+  document.getElementById('sidebar-userinfo').classList.remove('active');
+}
+document.getElementById('sidebar-userinfo').addEventListener('click', showProfile);
+document.getElementById('sidebar-orders').addEventListener('click', showOrders);
+document.getElementById('sidebar-accountsettings').addEventListener('click', showSettings);
+
+const orders = [
+  {
+    productImage: 'vegi.jpg',
+    productName: "Haldiram's Nagpur Aloo Bhujia (400g)",
+    order: "#14899",
+    date: "2023-03-05",
+    items: 1,
+    status: "Processing",
+    amount: "$15.00",
+  },
+  {
+    productImage: 'image.jpg',
+    productName: "Nutri Choise Biscuit (2Pkt)",
+    order: "#14658",
+    date: "2023-07-09",
+    items: 2,
+    status: "Completed",
+    amount: "$45.00",
+  },
+  {
+    productImage: 'image.jpg',
+    productName: "Cadbury Dairy Milk 5 Star Bites (202g)",
+    order: "#13778",
+    date: "2023-10-03",
+    items: 4,
+    status: "Completed",
+    amount: "$99.00",
+  },
+  {
+    productImage: 'image.jpg',
+    productName: "Onion Flavour Potato (100g)",
+    order: "#13746",
+    date: "2023-03-05",
+    items: 1,
+    status: "Completed",
+    amount: "$12.00",
+  },
+  {
+    productImage: 'image.jpg',
+    productName: "Salted Instant Popcorn (500g)",
+    order: "#13566",
+    date: "2023-07-09",
+    items: 2,
+    status: "Cancel",
+    amount: "$6.00",
+  },
+  {
+    productImage: 'image.jpg',
+    productName: "Blueberry Greek Yogurt (500g)",
+    order: "#12094",
+    date: "2023-10-03",
+    items: 4,
+    status: "Completed",
+    amount: "$18.00",
+  }
+];
+
+function renderOrdersTable() {
+  const statusFilter = document.getElementById('order-status-filter').value;
+  const dateFilter = document.getElementById('order-date-filter').value;
+  const sortFilter = document.getElementById('order-sort-filter').value;
+  let filtered = orders.filter(o => {
+    let statusOk = (statusFilter === 'all') || (o.status === statusFilter);
+    let dateOk = !dateFilter || (o.date === dateFilter);
+    return statusOk && dateOk;
+  });
+  filtered.sort((a, b) => {
+    return sortFilter === 'newest' 
+      ? new Date(b.date) - new Date(a.date)
+      : new Date(a.date) - new Date(b.date);
+  });
+  const tbody = document.querySelector('#orders-table tbody');
+  tbody.innerHTML = '';
+  filtered.forEach(o => {
+    let statusColor = "#ff7b2c";
+    if (o.status === "Completed") statusColor = "#4CAF50";
+    if (o.status === "Cancel") statusColor = "#F44336";
+    let orderAgainButton = `<button class="order-again-btn" onclick="orderAgain('${o.productName.replace(/'/g, "\\'")}')">Order Again</button>`;
+    tbody.innerHTML += `
+      <tr>
+        <td style="text-align:center;">
+          <div>
+            <img src="${o.productImage}" alt="${o.productName}" style="display:block;width:80px;height:80px;border-radius:7px;object-fit:cover;margin:0 auto 6px auto;">
+            <span style="display:block;">${o.productName}</span>
+          </div>
+        </td>
+        <td>${o.order}</td>
+        <td>${formatTableDate(o.date)}</td>
+        <td>${o.items}</td>
+        <td>
+          <span style="background:${statusColor};color:white;padding:2px 10px;border-radius:7px;">${o.status}</span>
+        </td>
+        <td>
+          <div class="amount-btn-flex">
+            <span>${o.amount}</span>
+            ${orderAgainButton}
+          </div>
+        </td>
+      </tr>
+    `;
+  });
+}
+function orderAgain(productName) {
+  alert("Reordering: " + productName);
+}
+function formatTableDate(dateStr) {
+  const date = new Date(dateStr);
+  const opts = { year: 'numeric', month: 'short', day: 'numeric' };
+  return date.toLocaleDateString(undefined, opts);
+}
+document.addEventListener('DOMContentLoaded', renderOrdersTable);
+document.getElementById('order-status-filter').addEventListener('change', renderOrdersTable);
+document.getElementById('order-date-filter').addEventListener('change', renderOrdersTable);
+document.getElementById('order-sort-filter').addEventListener('change', renderOrdersTable);
+
+// Account settings save/delete logic
+document.getElementById('settings-form').onsubmit = function(e) {
+  e.preventDefault();
+  alert("Settings saved");
+};
+function deleteAccount() {
+  if(confirm("Are you sure you want to delete your account?")) {
+    alert("Account deleted!");
+  }
+}
+
+document.addEventListener('DOMContentLoaded', function() {
+  // Make the entire card clickable for product-view, except on buttons
+  document.querySelectorAll('article.card').forEach(function(card) {
+    card.style.cursor = 'pointer';
+    card.addEventListener('click', function(e) {
+      if (e.target.closest('button')) return; // Ignore clicks on buttons
+      var pnameEl = card.querySelector('.product-title');
+      var pname = pnameEl ? pnameEl.textContent.trim().toLowerCase().replace(/'/g, '').replace(/ & /g, '-').replace(/\s+/g, '-') : 'product';
+      window.location.href = 'product-view.php?product=' + encodeURIComponent(pname);
+    });
+  });
+
+  // Make the wishlist button inside the card go to wishlist.php
+  document.querySelectorAll('.hover-icons button[title="Wishlist"]').forEach(function(btn) {
+    btn.addEventListener('click', function(e) {
+      e.stopPropagation(); // Prevents the card click event from firing
+      window.location.href = 'wishlist.php';
+    });
+  });
+});
+
+
+
+document.addEventListener('DOMContentLoaded', function() {
+  // Cart button click
+  var cartBtn = document.querySelector('.icon-btn.cart-btn');
+  if (cartBtn) {
+    cartBtn.style.cursor = 'pointer';
+    cartBtn.addEventListener('click', function(e) {
+      e.stopPropagation();
+      window.location.href = 'shopping-cart.php';
+    });
+  }
+  // Favorites button click
+  var favBtn = document.querySelector('.icon-btn[title="favorites"]');
+  if (favBtn) {
+    favBtn.style.cursor = 'pointer';
+    favBtn.addEventListener('click', function(e) {
+      e.stopPropagation();
+      window.location.href = 'wishlist.php';
+    });
+  }
+  // Avatar icon click
+  var avatarLink = document.querySelector('.avatar a');
+  if (avatarLink) {
+    avatarLink.style.cursor = 'pointer';
+    avatarLink.addEventListener('click', function(e) {
+      e.preventDefault();
+      e.stopPropagation();
+      window.location.href = 'profile.php';
+    });
+  }
+})
+</script>
+</body>
+</html>

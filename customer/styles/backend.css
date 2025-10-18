@@ -1,0 +1,173 @@
+/* =============================
+   BACKEND DASHBOARD / CUSTOMER AREA
+   ============================= */
+
+body {
+  background: #f8f8f8;
+  font-family: 'Montserrat', sans-serif;
+  color: #333;
+  overflow-x: hidden;
+  min-height: 100vh;
+}
+
+/* SIDEBAR / NAVIGATION */
+.sidebar {
+  background: #222;
+  color: #fff;
+  min-height: 100vh;
+  position: fixed;
+  width: 250px;
+  top: 0;
+  left: 0;
+  overflow-y: auto;
+  z-index: 1000;
+}
+
+.sidebar a {
+  color: #bbb;
+  display: block;
+  padding: 12px 20px;
+  text-decoration: none;
+  transition: 0.3s;
+}
+
+.sidebar a:hover,
+.sidebar a.active {
+  background: #00c8c8;
+  color: #fff;
+}
+
+.sidebar .logo {
+  padding: 15px 20px;
+  font-weight: 700;
+  color: #00c8c8;
+  text-transform: uppercase;
+  font-size: 18px;
+  border-bottom: 1px solid #444;
+}
+
+/* MAIN CONTENT AREA */
+.main-content {
+  margin-left: 250px;
+  padding: 40px;
+  background: #fff;
+  min-height: 100vh;
+}
+
+@media (max-width: 991px) {
+  .sidebar {
+    width: 100%;
+    position: relative;
+    min-height: auto;
+  }
+  .main-content {
+    margin-left: 0;
+    padding: 20px;
+  }
+}
+
+/* HEADER / TOPBAR */
+.topbar {
+  background: #333;
+  color: #fff;
+  padding: 10px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.topbar a {
+  color: #00c8c8;
+  text-decoration: none;
+  margin-left: 15px;
+}
+
+/* TABLES */
+.table {
+  background: #fff;
+  border: 1px solid #e6e6e6;
+}
+
+.table th {
+  background: #00c8c8;
+  color: #fff;
+  font-weight: 600;
+}
+
+.table td, .table th {
+  vertical-align: middle !important;
+}
+
+/* BUTTONS */
+.btn {
+  border-radius: 4px;
+  transition: 0.3s;
+}
+
+.btn-primary {
+  background-color: #00c8c8;
+  border-color: #00b2b2;
+}
+
+.btn-primary:hover {
+  background-color: #009595;
+}
+
+/* FIX DROPDOWN INTERACTION */
+.dropdown-menu {
+  z-index: 2000;
+  pointer-events: auto !important;
+}
+
+.dropdown:hover > .dropdown-menu {
+  display: block;
+}
+
+/* FIX HEADER / NAVBAR OVERLAP */
+.page-header,
+.page-header__bottomline,
+.navbar {
+  position: relative;
+  z-index: 1500;
+  pointer-events: auto;
+}
+
+/* LOGIN / ACCOUNT LINKS */
+.login__link:hover {
+  color: #00c8c8 !important;
+}
+
+/* MESSAGE BOX / CHAT UI */
+.message-box {
+  background: #f8f8f8;
+  border-radius: 10px;
+  padding: 15px;
+  margin: 10px 0;
+}
+
+.message-box.admin {
+  background: #00c8c8;
+  color: #fff;
+  align-self: flex-end;
+}
+
+.message-box.customer {
+  background: #eaeaea;
+  color: #333;
+  align-self: flex-start;
+}
+
+/* FOOTER */
+footer {
+  background: #222;
+  color: #ccc;
+  padding: 15px;
+  text-align: center;
+  font-size: 13px;
+}
+
+/* FIXED ELEMENTS CLICKABLE */
+header, .page-header, nav, .dropdown {
+  pointer-events: auto !important;
+  position: relative;
+}

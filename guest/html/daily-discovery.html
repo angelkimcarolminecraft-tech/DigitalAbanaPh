@@ -1,0 +1,906 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>AbanaPh</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <link rel="icon" type="image/png" sizes="100x100" href="../assets/images/logo2.png" />
+  <style>
+    :root {
+      --bg1: #eaf3fc;
+  --nav-accent: #b99e04;
+  --muted: #7a7d82;
+  --topbar-height: 72px;
+  --menu-hover: #e4e4e4;
+  --nav-bg: #102E50;
+  --container-max: 1160px;
+  --wishlist-bg: #fff;
+  --card-accent: #ff7b2c;
+  --soft-shadow: 0 18px 40px rgba(26,30,35,0.06);
+  --p: 'Poppins', 'Segoe UI', Arial, sans-serif;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: var(--p); background: var(--bg1); color: var(--muted); }
+    .page-bg { min-height: 100vh; display: flex; flex-direction: column; align-items: stretch; }
+
+    /* TOPBAR and other styles omitted for brevity: include all CSS as before... */
+    /* I include full CSS below explicitly */
+
+    .topbar {
+      position: sticky; top: 0; left: 0; z-index: 1000; width: 100%;
+      background-color: #102E50; padding: 10px 20px;
+      display: flex; align-items: center; gap: 16px; height: var(--topbar-height);
+      color: #fff;
+    }
+    .nav-logo { display: flex; align-items: center; gap: 10px; flex: 0 0 auto;}
+    .nav-logo img { width: 100px; height: 100px; object-fit: cover;}
+    .nav-logo span { margin-left: -30px; font-size: 20px; font-weight: 700; color: var(--nav-accent);}
+    .searchwrap { flex: 1 1 auto; display: flex; justify-content: center; align-items: center;}
+    .searchwrap input {
+      margin-left: -10px; width: 100%; max-width: 500px; padding: 12px 18px;
+      border-radius: 28px 0 0 28px; border: none; background: #fff; font-size: 15px; outline: none;
+    }
+    .search-btn {
+      padding: 12.5px 15px; background-color: #dfdfdf; border: none; border-radius: 0 28px 28px 0;
+      color: #000; cursor: pointer; font-size: 16px; display: flex; justify-content: center; align-items: center;
+    }
+    .search-btn:hover { background-color: #8b8b8b; color: #fff;}
+    .top-actions { display: flex; align-items: center; gap: 10px; }
+    .icon-btn {
+  border: none;
+  background: transparent;
+  padding: 10px;
+  border-radius: 12px;
+  cursor: pointer;
+  position: relative;
+  color: #fff;
+  transition: 0.3s ease, color 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.icon-btn:hover {
+  background: rgba(59,130,246,0.08);
+  color: var(--nav-accent);
+}
+.icon-btn svg,
+.icon-btn i {
+  height: 24px;
+  width: 24px;
+  display: inline-block;
+  vertical-align: middle;
+}
+.icon-btn.cart-btn svg {
+  width: 28px;
+  height: 28px;
+}
+.icon-btn .badge {
+  position: absolute;
+  right: 6px;
+  top: 6px;
+  background: var(--nav-accent);
+  color: #fff;
+  border-radius: 999px;
+  font-size: 11px;
+  padding: 4px 6px;
+  line-height: 1;
+}
+.avatar a {
+  color: #fff;
+  transition: color 0.3s;
+  text-decoration: none;
+}
+.avatar a:hover {
+  color: var(--nav-accent);
+}
+.avatar a i {
+  font-size: 20px;
+}
+
+    .container {
+      max-width: 1700px;
+      margin: 0 auto;
+      width: 100%;
+    }
+    .container img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+    }
+    .main-menu-bar {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 8px 24px; background: #fff; border-bottom: 1px solid #eee; margin-bottom: 30px;
+      position: sticky;
+      top: 72px;
+      z-index: 999;
+    }
+    .dropdown { position: relative; display: inline-block;  }
+    .menu-btn {
+      margin-left: 20px;
+      background: #102E50; color: #fffdfd; font-weight: 500; font-size: 15px;
+      border: none; border-radius: 8px; display: flex; align-items: center; gap: 8px;
+      padding: 10px 24px; cursor: pointer; transition: background 0.2s;
+    }
+    .menu-btn:hover { background: #73869c; }
+    .menu-btn i { font-size: 18px; }
+    .dropdown-content {
+      margin-left: 25px;
+      display: none; position: absolute; background-color: #f1f1f1;
+      min-width: 225px; box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+      border-radius: 6px; z-index: 1000; top: 100%; left: 0;
+    }
+    .dropdown-content a {
+      color: #262b35; padding: 12px 16px; text-decoration: none; display: block; font-size: 14px; font-weight: 500; transition: background-color 0.2s;
+    }
+    .dropdown-content a:hover { background-color: #dfdfdf; }
+    .dropdown:hover .dropdown-content { display: block; }
+    .menu-links-right { display: flex; gap: 16px; }
+    .menu-link {
+      color: #262b35; text-decoration: none; font-size: 15px; font-weight: 500;
+      padding: 7px 18px; border-radius: 6px; transition: background 0.2s, color 0.2s;
+    }
+    .menu-link.active, .menu-link:hover { color: #102E50; background: #e4e4e4; }
+
+    .page-header {
+      background-color: #f9f9f9;
+      padding: 45px 40px;
+      text-align: center;
+      color: #333;
+      font-weight: 700;
+      margin-bottom: 30px;
+    }
+    .page-header h1 {
+      margin: 0 0 8px;
+      font-size: 28px;
+      font-weight: 700;
+    }
+    .breadcrumb a {
+      color: #666;
+      text-decoration: none;
+      font-weight: 400;
+      margin-right: 6px;
+    }
+    .breadcrumb span {
+      font-weight: 300;
+      color: #999;
+    }
+
+    .app-card {
+      display: flex; width: 100%; min-height: 100vh; padding: 20px 40px;
+      gap: 32px; box-sizing: border-box;
+    }
+    .main-area {
+      flex: 1; padding: 10px; background: var(--bg1);
+      min-height: 90vh; overflow-x: hidden;
+      margin-left: 0;
+      width: 100%;
+    }
+
+    .cards-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 28px; max-width: 1300px; margin: auto; padding: 0 16px; box-sizing: border-box;
+    }
+    .card {
+      background: var(--card-bg); border-radius: 12px; box-shadow: var(--soft-shadow);
+      overflow: hidden; padding: 12px; position: relative; border: 2px solid transparent;
+      transition: box-shadow 220ms ease, border-color 220ms ease;
+      cursor: pointer; display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .card:hover {
+      box-shadow: 0 0 0 3px rgba(59,130,246,0.18); border-color:  #102E50;
+    }
+    .card:focus-within, .card:focus {
+      box-shadow: 0 0 0 3px rgba(59,130,246,0.18); border-color:  #102E50;
+      outline: none;
+    }
+    .card img.img-wrap {
+      width: 100%; height: 200px; object-fit: cover; border-radius: 8px 8px 0 0;
+      display: block; margin-bottom: 12px;
+    }
+    .card-badge {
+      position: absolute; top: 10px; left: 10px; background: rgb(60, 173, 60);
+      color: #fff; padding: 4px 8px; font-size: 12px; border-radius: 6px; z-index: 10;
+    }
+    .card-badge.new {
+      background: rgb(60, 173, 60);
+    }
+    .card-info {
+      margin-top: 0; flex-grow: 1; display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .category {
+      font-size: 12px; color: var(--muted); margin-bottom: 6px;
+    }
+    .product-title {
+      font-size: 16px; margin: 0 0 8px; font-weight: 600; color: #102e50;
+    }
+    .rating {
+      font-size: 14px; margin-bottom: 6px; color: #333;
+    }
+    .rating .count {
+      font-size: 12px; color: var(--muted);
+    }
+    .card .add-btn {
+      margin-left: 12px;
+    }
+    .price-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 0;         
+      justify-content: space-between; 
+    }
+    .price-labels {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .price {
+      font-weight: 600; font-size: 18px; color: var(--card-accent);
+    }
+    .old-price {
+      font-size: 14px; color: var(--muted); text-decoration: line-through;
+    }
+    .add-btn {
+      background: var(--card-accent); color: #fff; border: none;
+      padding: 10px 14px; border-radius: 8px; cursor: pointer; font-weight: 700;
+      transition: background 0.3s; align-self: flex-start;
+    }
+    .add-btn:hover {
+      background: #e66d23;
+    }
+
+    @media (max-width: 992px) {
+      .main-area {
+        margin-left: 0; padding: 10px; width: 100%; min-height: auto;
+      }
+      .cards-grid {
+        grid-template-columns: repeat(auto-fill, minmax(200px,1fr)); padding: 0 10px;
+      }
+    }
+
+    footer {
+      background: #fff;
+      text-align: center;
+      padding: 20px;
+      margin-top: 40px;
+      border-top: 1px solid #ddd;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .img-hover-wrap {
+      position: relative;
+      width: 100%;
+    }
+    .hover-icons {
+      position: absolute;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 12px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s;
+    }
+    .img-hover-wrap:hover .hover-icons,
+    .card:hover .hover-icons {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .hover-icons button {
+      background: #fff;
+      color: #102E50;
+      border: none;
+      border-radius: 20%;
+      box-shadow: 0 3px 10px rgba(59,130,246,0.11);
+      width: 28px;
+      height: 28px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 14px;
+      cursor: pointer;
+      transition: background 0.18s, color 0.18s;
+    }
+    .hover-icons button:hover {
+      background: #bccff3;
+      transform: scale(1.1);
+    }
+
+    .pagination {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 12px;
+      margin-top: 32px;
+    }
+    .page-btn {
+      background: #d6d6d6;
+      border: none;
+      border-radius: 6px;
+      color: #999;
+      font-weight: 600;
+      font-size: 16px;
+      padding: 8px 18px;
+      cursor: pointer;
+      transition: background 0.18s, color 0.18s;
+    }
+    .page-btn.active,
+    .page-btn:not([disabled]):hover {
+      background: #b99e04;
+      color: #fff;
+    }
+    .page-btn:disabled {
+      background: #eaeaea !important;
+      color: #bbb !important;
+      cursor: not-allowed;
+    }
+
+
+ 
+
+
+
+
+
+
+    body {
+      font-family: var(--p);
+      margin: 0;
+      padding: 0;
+      background: var(--bg1);
+    }
+    #chat-icon {
+      position: fixed;
+      right: 30px;
+      bottom: 30px;
+      background: var(--nav-bg);
+      color: var(--nav-accent);
+      width: 55px;
+      height: 55px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      font-size: 33px;
+      cursor: pointer;
+      box-shadow: var(--soft-shadow);
+      z-index: 1001;
+      border: 3px solid var(--nav-accent);
+      transition: box-shadow 0.2s, background 0.2s, border 0.2s;
+    }
+    #chat-icon:hover {
+      box-shadow: 0 6px 20px rgba(16,46,80,0.22);
+      background: var(--card-accent);
+      color: #fff;
+      border: 3px solid #fff;
+    }
+    #chat-icon i { font-size: 32px; }
+    #chat-window {
+      position: fixed;
+      right: 30px;
+      bottom: 100px;
+      width: 350px;
+      box-shadow: 0 4px 24px rgba(0,0,0,0.2);
+      border-radius: 12px;
+      background: #fff;
+      z-index: 1002;
+      display: flex;
+      flex-direction: column;
+    }
+    .hidden { display: none !important; }
+    .chat-header {
+      background: var(--nav-bg);
+      color: #fff;
+      padding: 16px;
+      border-radius: 12px 12px 0 0;
+      font-weight: bold;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    #close-chat { cursor: pointer; font-size: 20px; }
+    #chat-messages {
+      flex: 1;
+      padding: 16px;
+      overflow-y: auto;
+      max-height: 225px;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+    .message-row {
+      display: flex;
+      align-items: flex-end;
+      margin-bottom: 14px;
+    }
+    .message-row.user { justify-content: flex-end; }
+    .message-row.owner { justify-content: flex-start; }
+    .profile-img {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      margin-right: 8px;
+      background: #ddd;
+      object-fit: cover;
+      display: block;
+    }
+    .message-bubble {
+      max-width: 75%;
+      padding: 12px 16px;
+      border-radius: 8px;
+      font-size: 15px;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+    }
+    .owner .message-bubble {
+      background: #f3f6fb;
+      color: #333;
+      border: 1px solid #e4eaf7;
+    }
+    .user .message-bubble {
+      background: #e7ffe7;
+      color: #284d28;
+      border: 1px solid #c1eac1;
+    }
+    .message-name {
+      font-weight: 600;
+      font-size: 13px;
+      margin-bottom: 3px;
+      color: #1976d2;
+    }
+    .owner .message-name { color: #545c67; }
+    .message-time {
+      font-size: 11px;
+      margin-top: 4px;
+      color: #999;
+      align-self: flex-end;
+    }
+    .message-row.user .profile-img {
+      margin-left: 8px;
+      margin-right: 0;
+    }
+    #faq-bubbles-bar {
+      width: 100%;
+      overflow-x: auto !important;
+      overflow-y: hidden;
+      display: flex;
+      flex-shrink: 0;
+      background: #f7f9fd;
+      border-top: 1px solid #eee;
+      border-bottom: 1px solid #eee;
+      padding: 8px 0;
+      scroll-behavior: smooth;
+      scrollbar-color: #b99e04 #eee;
+      scrollbar-width: thin;
+    }
+    #faq-bubbles-bar::-webkit-scrollbar {
+      height: 8px;
+      background: #eee;
+    }
+    #faq-bubbles-bar::-webkit-scrollbar-thumb {
+      background: #b99e04;
+      border-radius: 8px;
+    }
+    .faq-btn {
+      background: #e9ecf5;
+      color: #0056b3;
+      border-radius: 16px;
+      padding: 7px 16px;
+      font-size: 15px;
+      cursor: pointer;
+      border: none;
+      margin: 0 7px 0 0;
+      display: inline-block;
+      transition: background 0.2s;
+      white-space: nowrap;
+      flex: 0 0 auto;
+    }
+    .faq-btn:last-child { margin-right: 0; }
+    .faq-btn:hover { background: #d6dbf5; }
+    #chat-input-area {
+      display: flex;
+      padding: 12px;
+      border-radius: 0 0 12px 12px;
+      background: #fafbfc;
+      border-top: 1px solid #eee;
+    }
+    #chat-input {
+      flex: 1;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      padding: 8px;
+      font-size: 15px;
+    }
+    #send-btn {
+      background: var(--nav-bg);
+      color: #fff;
+      border: none;
+      margin-left: 6px;
+      border-radius: 8px;
+      padding: 0 18px;
+      font-size: 15px;
+      cursor: pointer;
+    }
+    @media (max-width: 400px) {
+      #chat-window { width: 96vw; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-bg">
+    <header class="topbar" role="banner" aria-label="Primary header">
+      <div class="nav-logo">
+        <img src="http://localhost/DigitalStoreAbana/assets/images/logo.png" alt="Abana Logo" />
+        <span>AbanaPh</span>
+      </div>
+      <div class="searchwrap">
+        <input type="text" id="search-input" placeholder="Search products" aria-label="Search products" />
+        <button class="search-btn" title="Search">
+          <i class="fa fa-search"></i>
+        </button>
+      </div>
+      <div class="top-actions">
+       
+        <button class="icon-btn cart-btn" title="cart" aria-label="Cart">
+          <svg viewBox="0 0 24 24">
+            <path d="M3 3h2l1 12h12l1-7H8"
+              stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+          </svg>
+          <span class="badge">6</span>
+        </button>
+        
+        <button class="icon-btn" title="favorites" aria-label="Favorites">
+          <i class="fa-regular fa-heart" style="font-size:20px;"></i>
+        </button>
+        <button class="icon-btn" title="notifications" aria-label="Notifications">
+          <i class="fa-regular fa-bell" style="font-size:20px;"></i>
+        </button>
+        
+        <div class="avatar">
+          <a href="#"><i class="fa-solid fa-user"></i></a>
+        </div>
+      </div>
+    </header>
+
+    <div class="container">
+      <div class="main-menu-bar">
+        <div class="dropdown">
+          <button class="menu-btn">
+            <i class="fa fa-th-large"></i> Browse All Categories <i class="fa fa-chevron-down"></i>
+          </button>
+          <div class="dropdown-content">
+            <a href="#">Fruits</a>
+            <a href="#">Vegetables</a>
+            <a href="#">Dairy</a>
+            <a href="#">Snacks</a>
+          </div>
+        </div>
+        <div class="menu-links-right">
+          <a href="#" class="menu-link">Home</a>
+          <a href="#" class="menu-link">Shop</a>
+          <a href="#" class="menu-link">About</a>
+          <a href="#" class="menu-link">Contact</a>
+        </div>
+      </div>
+      <div class="page-header">
+        <h1>Daily Discovery</h1>
+        <nav class="breadcrumb">
+         
+        </nav>
+      </div>
+
+      <div class="app-card">
+        <main class="main-area">
+          <section class="cards-grid"></section>
+          <div class="pagination">
+            <button id="prev-btn" class="page-btn" disabled>Prev</button>
+            <button id="page1-btn" class="page-btn active">1</button>
+            <button id="page2-btn" class="page-btn">2</button>
+            <button id="next-btn" class="page-btn">Next</button>
+          </div>
+        </main>
+      </div>
+    </div>
+
+
+
+    <div id="chat-icon">
+      <i class="fa-regular fa-comment-dots" aria-hidden="true"></i>
+    </div>
+    <div id="chat-window" class="hidden">
+      <div class="chat-header">
+        Shop Owner Chat
+        <span id="close-chat">✖</span>
+      </div>
+      <div id="chat-messages"></div>
+      <div id="faq-bubbles-bar">
+        <button class="faq-btn" data-answer="Shipping is usually 2-3 days.">How long is shipping?</button>
+        <button class="faq-btn" data-answer="You can pay via GCash, credit card, or COD.">Payment methods?</button>
+        <button class="faq-btn" data-answer="Yes, all items are authentic and new.">Are items authentic?</button>
+        <button class="faq-btn" data-answer="You can return items within 7 days.">Return policy?</button>
+        <button class="faq-btn" data-answer="Contact us at support@example.com.">Contact us</button>
+        <button class="faq-btn" data-answer="Free shipping for orders > $50.">Free shipping?</button>
+        <button class="faq-btn" data-answer="Discounts available during sales.">Discounts?</button>
+        <!-- Add or remove buttons as needed -->
+      </div>
+      <div id="chat-input-area">
+        <input type="text" id="chat-input" placeholder="Type a message..." autocomplete="off"/>
+        <button id="send-btn">Send</button>
+      </div>
+    </div>
+
+  <footer>
+      <p>© 2025 Abana Digital Store. All rights reserved.</p>
+  </footer>
+
+    <script>
+      const products = [
+        { id: 1, name: "..", price: 180, oldPrice: 240, category: 'Skin Care', skinType:["All"], rating: 4, reviews: 149, promotion:["Sale"], availability:"In Stock", badge: "Sale", badgeClass:"", brand: "ABC", image:"im1.jpg" },
+        { id: 2, name: "Wireless Headphones", price: 590, oldPrice: 890, category: 'Electronics', skinType:["All"], rating: 5, reviews: 320, promotion:["New"], availability:"In Stock", badge: "New", badgeClass:"new", brand: "DEF", image:"im3.jpg" },
+        { id: 3, name: "Leather Handbag", price: 750, oldPrice: 900, category: 'Fashion', skinType:["All"], rating: 4, reviews: 87, promotion:[], availability:"In Stock", badge: "", brand: "GHI", image:"im2.jpg" },
+        { id: 4, name: "Modern Chair", price: 850, oldPrice: 1000, category: 'Home Design', skinType:["All"], rating: 3, reviews: 42, promotion:["Sale"], availability:"Out of Stock", badge: "-15%", badgeClass:"", brand: "DEF", image:"im4.jpg" },
+        { id: 5, name: "Mikup", price: 600, oldPrice: 1000, category: 'Makeup', skinType:["All"], rating: 5, reviews: 3, promotion:["Sale","Best"], availability:"In Stock", badge: "-15%", badgeClass:"sale", brand: "ABC", image:"vegi.jpg" },
+        { id: 4, name: "Modern Chair", price: 850, oldPrice: 1000, category: 'Home Design', skinType:["All"], rating: 3, reviews: 42, promotion:["Sale"], availability:"Out of Stock", badge: "-15%", badgeClass:"", brand: "DEF", image:"im4.jpg" },
+        { id: 4, name: "Modern Chair", price: 850, oldPrice: 1000, category: 'Home Design', skinType:["All"], rating: 3, reviews: 42, promotion:["Sale"], availability:"Out of Stock", badge: "-15%", badgeClass:"", brand: "DEF", image:"im4.jpg" },
+        { id: 4, name: "Modern Chair", price: 850, oldPrice: 1000, category: 'Home Design', skinType:["All"], rating: 3, reviews: 42, promotion:["Sale"], availability:"Out of Stock", badge: "-15%", badgeClass:"", brand: "DEF", image:"im4.jpg" },
+        { id: 4, name: "Modern Chair", price: 850, oldPrice: 1000, category: 'Home Design', skinType:["All"], rating: 3, reviews: 42, promotion:["Sale"], availability:"Out of Stock", badge: "-15%", badgeClass:"", brand: "DEF", image:"im4.jpg" },
+        { id: 4, name: "Modern Chair", price: 850, oldPrice: 1000, category: 'Home Design', skinType:["All"], rating: 3, reviews: 42, promotion:["Sale"], availability:"Out of Stock", badge: "-15%", badgeClass:"", brand: "DEF", image:"im4.jpg" },
+        { id: 4, name: "Modern Chair", price: 850, oldPrice: 1000, category: 'Home Design', skinType:["All"], rating: 3, reviews: 42, promotion:["Sale"], availability:"Out of Stock", badge: "-15%", badgeClass:"", brand: "DEF", image:"im4.jpg" },
+        { id: 4, name: "Modern Chair", price: 850, oldPrice: 1000, category: 'Home Design', skinType:["All"], rating: 3, reviews: 42, promotion:["Sale"], availability:"Out of Stock", badge: "-15%", badgeClass:"", brand: "DEF", image:"im4.jpg" },
+        { id: 4, name: "Modern Chair", price: 850, oldPrice: 1000, category: 'Home Design', skinType:["All"], rating: 3, reviews: 42, promotion:["Sale"], availability:"Out of Stock", badge: "-15%", badgeClass:"", brand: "DEF", image:"im4.jpg" },
+        { id: 4, name: "Modern Chair", price: 850, oldPrice: 1000, category: 'Home Design', skinType:["All"], rating: 3, reviews: 42, promotion:["Sale"], availability:"Out of Stock", badge: "-15%", badgeClass:"", brand: "DEF", image:"im4.jpg" },
+        { id: 4, name: "Modern Chair", price: 850, oldPrice: 1000, category: 'Home Design', skinType:["All"], rating: 3, reviews: 42, promotion:["Sale"], availability:"Out of Stock", badge: "-15%", badgeClass:"", brand: "DEF", image:"im4.jpg" },
+        { id: 4, name: "Modern Chair", price: 850, oldPrice: 1000, category: 'Home Design', skinType:["All"], rating: 3, reviews: 42, promotion:["Sale"], availability:"Out of Stock", badge: "-15%", badgeClass:"", brand: "DEF", image:"im4.jpg" },
+        { id: 4, name: "Modern Chair", price: 850, oldPrice: 1000, category: 'Home Design', skinType:["All"], rating: 3, reviews: 42, promotion:["Sale"], availability:"Out of Stock", badge: "-15%", badgeClass:"", brand: "DEF", image:"im4.jpg" },
+        { id: 4, name: "Modern Chair", price: 850, oldPrice: 1000, category: 'Home Design', skinType:["All"], rating: 3, reviews: 42, promotion:["Sale"], availability:"Out of Stock", badge: "-15%", badgeClass:"", brand: "DEF", image:"im4.jpg" },
+        { id: 4, name: "Modern Chair", price: 850, oldPrice: 1000, category: 'Home Design', skinType:["All"], rating: 3, reviews: 42, promotion:["Sale"], availability:"Out of Stock", badge: "-15%", badgeClass:"", brand: "DEF", image:"im4.jpg" },
+        { id: 4, name: "Modern Chair", price: 850, oldPrice: 1000, category: 'Home Design', skinType:["All"], rating: 3, reviews: 42, promotion:["Sale"], availability:"Out of Stock", badge: "-15%", badgeClass:"", brand: "DEF", image:"im4.jpg" },
+        { id: 4, name: "Modern Chair", price: 850, oldPrice: 1000, category: 'Home Design', skinType:["All"], rating: 3, reviews: 42, promotion:["Sale"], availability:"Out of Stock", badge: "-15%", badgeClass:"", brand: "DEF", image:"im4.jpg" },
+        { id: 4, name: "Modern Chair", price: 850, oldPrice: 1000, category: 'Home Design', skinType:["All"], rating: 3, reviews: 42, promotion:["Sale"], availability:"Out of Stock", badge: "-15%", badgeClass:"", brand: "DEF", image:"im4.jpg" },
+        { id: 4, name: "Modern Chair", price: 850, oldPrice: 1000, category: 'Home Design', skinType:["All"], rating: 3, reviews: 42, promotion:["Sale"], availability:"Out of Stock", badge: "-15%", badgeClass:"", brand: "DEF", image:"im4.jpg" },
+        { id: 4, name: "Modern Chair", price: 850, oldPrice: 1000, category: 'Home Design', skinType:["All"], rating: 3, reviews: 42, promotion:["Sale"], availability:"Out of Stock", badge: "-15%", badgeClass:"", brand: "DEF", image:"im4.jpg" },
+        { id: 4, name: "Modern Chair", price: 850, oldPrice: 1000, category: 'Home Design', skinType:["All"], rating: 3, reviews: 42, promotion:["Sale"], availability:"Out of Stock", badge: "-15%", badgeClass:"", brand: "DEF", image:"im4.jpg" },
+        { id: 4, name: "Modern Chair", price: 850, oldPrice: 1000, category: 'Home Design', skinType:["All"], rating: 3, reviews: 42, promotion:["Sale"], availability:"Out of Stock", badge: "-15%", badgeClass:"", brand: "DEF", image:"im4.jpg" },
+        { id: 4, name: "Modern Chair", price: 850, oldPrice: 1000, category: 'Home Design', skinType:["All"], rating: 3, reviews: 42, promotion:["Sale"], availability:"Out of Stock", badge: "-15%", badgeClass:"", brand: "DEF", image:"im4.jpg" },
+         { id: 4, name: "Modern Chair", price: 850, oldPrice: 1000, category: 'Home Design', skinType:["All"], rating: 3, reviews: 42, promotion:["Sale"], availability:"Out of Stock", badge: "-15%", badgeClass:"", brand: "DEF", image:"im4.jpg" },
+        // Add more products as needed to test 20+ per page
+      ];
+
+      // Shuffle the array once on page load
+      function shuffleArray(array) {
+        for (let i = array.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [array[i], array[j]] = [array[j], array[i]];
+        }
+        return array;
+      }
+      const shuffledProducts = shuffleArray(products.slice());
+
+      const productsPerPage = 20;
+      let currentPage = 1;
+      const productGrid = document.querySelector('.cards-grid');
+
+      function renderStars(rating) {
+        let stars = '';
+        for (let i = 0; i < 5; i++) {
+          stars += (i < Math.floor(rating)) ? '★' : '☆';
+        }
+        return stars;
+      }
+
+      function renderProducts(productSubset) {
+        productGrid.innerHTML = '';
+        if (productSubset.length === 0) {
+          productGrid.innerHTML = '<p>No products found.</p>';
+          return;
+        }
+        productSubset.forEach(p => {
+          const card = document.createElement('article');
+          card.className = 'card';
+          card.innerHTML = `
+            ${p.badge ? `<div class="card-badge ${p.badgeClass}">${p.badge}</div>` : ''}
+            <div class="img-hover-wrap">
+              <img src="${p.image}" alt="${p.name}" class="img-wrap" />
+              <div class="hover-icons">
+                <button title="Quick View" class="icon-eye"><i class="fa-regular fa-eye"></i></button>
+                <button title="Wishlist" class="icon-heart"><i class="fa-regular fa-heart"></i></button>
+              </div>
+            </div>
+            <div class="card-info">
+              <p class="category">${p.category}</p>
+              <h3 class="product-title">${p.name}</h3>
+              <p><strong>Brand:</strong> ${p.brand}</p>
+              <div class="rating">${renderStars(p.rating)} <span class="count">(${p.reviews})</span></div>
+              <div class="price-row">
+                <div class="price-labels">
+                  <span class="price">₱${p.price}</span>
+                  ${p.oldPrice ? `<span class="old-price">₱${p.oldPrice}</span>` : ''}
+                </div>
+                <button class="add-btn"><span>+</span> Add</button>
+              </div>
+            </div>
+          `;
+          productGrid.appendChild(card);
+        });
+      }
+
+      function renderProductsPage(page) {
+        const start = (page - 1) * productsPerPage;
+        const end = start + productsPerPage;
+        renderProducts(shuffledProducts.slice(start, end));
+      }
+
+      function updatePaginationButtons(totalPages, current) {
+        document.getElementById('prev-btn').disabled = current === 1;
+        document.getElementById('next-btn').disabled = current === totalPages;
+
+        document.querySelectorAll('.page-btn').forEach(btn => btn.classList.remove('active'));
+
+        if (totalPages >= 1) {
+          const p1 = document.getElementById('page1-btn');
+          p1.style.display = 'inline-block';
+          p1.textContent = '1';
+          if (current === 1) p1.classList.add('active');
+        } else {
+          document.getElementById('page1-btn').style.display = 'none';
+        }
+        if (totalPages >= 2) {
+          const p2 = document.getElementById('page2-btn');
+          p2.style.display = 'inline-block';
+          p2.textContent = '2';
+          if (current === 2) p2.classList.add('active');
+        } else {
+          document.getElementById('page2-btn').style.display = 'none';
+        }
+      }
+
+      document.getElementById('prev-btn').onclick = () => {
+        if (currentPage > 1) {
+          currentPage--;
+          renderProductsPage(currentPage);
+          updatePaginationButtons(Math.ceil(shuffledProducts.length / productsPerPage), currentPage);
+        }
+      };
+
+      document.getElementById('next-btn').onclick = () => {
+        const totalPages = Math.ceil(shuffledProducts.length / productsPerPage);
+        if (currentPage < totalPages) {
+          currentPage++;
+          renderProductsPage(currentPage);
+          updatePaginationButtons(totalPages, currentPage);
+        }
+      };
+
+      document.getElementById('page1-btn').onclick = () => {
+        currentPage = 1;
+        renderProductsPage(currentPage);
+        updatePaginationButtons(Math.ceil(shuffledProducts.length / productsPerPage), currentPage);
+      };
+
+      document.getElementById('page2-btn').onclick = () => {
+        currentPage = 2;
+        renderProductsPage(currentPage);
+        updatePaginationButtons(Math.ceil(shuffledProducts.length / productsPerPage), currentPage);
+      };
+
+      // Initialize page display & pagination on load
+      renderProductsPage(currentPage);
+      updatePaginationButtons(Math.ceil(shuffledProducts.length / productsPerPage), currentPage);
+
+
+      
+
+
+
+
+      const ownerProfile = "https://i.imgur.com/qIufhof.png";
+    const userProfile = "https://randomuser.me/api/portraits/women/68.jpg";
+
+    function createMessageRow(type, name, text, profile, time) {
+      return `
+        <div class="message-row ${type}">
+          ${type === 'owner' ? `<img class="profile-img" src="${profile}" alt="Owner">` : ''}
+          <div class="message-bubble">
+            <span class="message-name">${name}</span>
+            <span>${text}</span>
+            <span class="message-time">${time}</span>
+          </div>
+          ${type === 'user' ? `<img class="profile-img" src="${profile}" alt="Me">` : ''}
+        </div>`;
+    }
+
+    function formatTime(date) {
+      let h = date.getHours(), m = date.getMinutes();
+      let ampm = h >= 12 ? 'PM' : 'AM';
+      h = h % 12 || 12;
+      m = m < 10 ? '0' + m : m;
+      return `${h}:${m} ${ampm}`;
+    }
+
+    var chatIcon = document.getElementById('chat-icon');
+    var chatWindow = document.getElementById('chat-window');
+    var closeChat = document.getElementById('close-chat');
+    var chatMessages = document.getElementById('chat-messages');
+    var chatInput = document.getElementById('chat-input');
+    var sendBtn = document.getElementById('send-btn');
+    var faqBar = document.getElementById('faq-bubbles-bar');
+
+    var showWelcome = true;
+    var welcomeMessage = createMessageRow(
+      'owner',
+      'Company',
+      "Welcome! Feel free to chat with us about products or questions.",
+      ownerProfile,
+      formatTime(new Date())
+    );
+
+    chatIcon.addEventListener('click', function() {
+      if (chatWindow.classList.contains('hidden')) {
+        chatWindow.classList.remove('hidden');
+        if (chatMessages.innerHTML.trim() === "" && showWelcome) {
+          chatMessages.innerHTML = welcomeMessage;
+          chatMessages.scrollTop = chatMessages.scrollHeight;
+          showWelcome = false;
+        }
+      } else {
+        chatWindow.classList.add('hidden');
+      }
+    });
+
+    closeChat.addEventListener('click', function() {
+      chatWindow.classList.add('hidden');
+    });
+
+    // FAQ bubble click = send question and answer to chat
+    faqBar.addEventListener('click', function(event) {
+      if (event.target.classList.contains('faq-btn')) {
+        var userMsg = event.target.textContent;
+        var answer = event.target.getAttribute('data-answer');
+        chatMessages.innerHTML += createMessageRow(
+          'user',
+          'Me',
+          userMsg,
+          userProfile,
+          formatTime(new Date())
+        );
+        chatMessages.scrollTop = chatMessages.scrollHeight;
+        setTimeout(function() {
+          chatMessages.innerHTML += createMessageRow(
+            'owner',
+            'Shop Owner',
+            answer,
+            ownerProfile,
+            formatTime(new Date())
+          );
+          chatMessages.scrollTop = chatMessages.scrollHeight;
+        }, 700);
+      }
+    });
+
+    sendBtn.addEventListener('click', sendUserMessage);
+    chatInput.addEventListener('keypress', function(e) {
+      if (e.key === 'Enter') sendUserMessage();
+    });
+
+    function sendUserMessage() {
+      var text = chatInput.value.trim();
+      if (text === '') return;
+      chatMessages.innerHTML += createMessageRow(
+        'user',
+        'Me',
+        text,
+        userProfile,
+        formatTime(new Date())
+      );
+      chatInput.value = '';
+      chatMessages.scrollTop = chatMessages.scrollHeight;
+    }
+
+
+
+    </script>
+  </div>
+</body>
+</html>

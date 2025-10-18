@@ -1,0 +1,862 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>AbanaPh</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <link rel="icon" type="image/png" sizes="100x100" href="../assets/images/logo2.png" />
+  <style>
+    :root {
+      --bg1: #d5e0f1;
+      --card-bg: #fff;
+      --muted: #7a7d82;
+      --nav-accent: #b99e04;
+      --card-accent: #ff7b2c;
+      --soft-shadow: 0 18px 40px rgba(26,30,35,0.06);
+      --p: 'Poppins', sans-serif;
+      --topbar-height: 72px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: var(--p); background: var(--bg1); color: var(--muted); }
+    .page-bg { min-height: 100vh; display: flex; flex-direction: column; align-items: stretch; }
+
+    /* TOPBAR and other styles omitted for brevity: include all CSS as before... */
+    /* I include full CSS below explicitly */
+
+    .topbar {
+      position: sticky; top: 0; left: 0; z-index: 1000; width: 100%;
+      background-color: #102E50; padding: 10px 20px;
+      display: flex; align-items: center; gap: 16px; height: var(--topbar-height);
+      color: #fff;
+    }
+    .nav-logo { display: flex; align-items: center; gap: 10px; flex: 0 0 auto;}
+    .nav-logo img { width: 100px; height: 100px; object-fit: cover;}
+    .nav-logo span { margin-left: -30px; font-size: 20px; font-weight: 700; color: var(--nav-accent);}
+    .searchwrap { flex: 1 1 auto; display: flex; justify-content: center; align-items: center;}
+    .searchwrap input {
+      margin-left: -10px; width: 100%; max-width: 500px; padding: 12px 18px;
+      border-radius: 28px 0 0 28px; border: none; background: #fff; font-size: 15px; outline: none;
+    }
+    .search-btn {
+      padding: 12.5px 15px; background-color: #dfdfdf; border: none; border-radius: 0 28px 28px 0;
+      color: #000; cursor: pointer; font-size: 16px; display: flex; justify-content: center; align-items: center;
+    }
+    .search-btn:hover { background-color: #8b8b8b; color: #fff;}
+    .top-actions { display: flex; align-items: center; gap: 10px; }
+    .icon-btn {
+      border: none; background: transparent; padding: 10px; border-radius: 12px;
+      cursor: pointer; position: relative; color: #fff;
+      transition: 0.3s ease, color 0.3s ease; 
+      display: flex; align-items: center; justify-content: center;
+    }
+    .icon-btn svg,
+.icon-btn i {
+  height: 24px; /* or 20px if you prefer; just keep it consistent for all */
+  width: 24px;  /* set width similarly */
+  display: inline-block;
+  vertical-align: middle;
+}
+
+.icon-btn.cart-btn svg {
+  width: 28px;
+  height: 28px;
+}
+    .icon-btn:hover { background: rgba(59,130,246,0.08); color: var(--nav-accent);}
+    .icon-btn .badge {
+      position: absolute; right: 6px; top: 6px; background: var(--nav-accent);
+      color: #fff; border-radius: 999px; font-size: 11px; padding: 4px 6px;
+      line-height: 1;
+    }
+    .avatar a { color: #fff; transition: color 0.3s ease; text-decoration: none;}
+    .avatar a:hover { color: var(--nav-accent);}
+    .avatar a i { font-size: 20px; }
+
+    .container {
+      max-width: 1700px;
+      margin: 0 auto;
+      width: 100%;
+    }
+    .container img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+    }
+    .main-menu-bar {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 8px 24px; background: #fff; border-bottom: 1px solid #eee; margin-bottom: 30px;
+      position: sticky;
+      top: 72px;
+      z-index: 999;
+    }
+    .dropdown { position: relative; display: inline-block;  }
+    .menu-btn {
+      margin-left: 20px;
+      background: #102E50; color: #fffdfd; font-weight: 500; font-size: 15px;
+      border: none; border-radius: 8px; display: flex; align-items: center; gap: 8px;
+      padding: 10px 24px; cursor: pointer; transition: background 0.2s;
+    }
+    .menu-btn:hover { background: #73869c; }
+    .menu-btn i { font-size: 18px; }
+    .dropdown-content {
+      margin-left: 25px;
+      display: none; position: absolute; background-color: #f1f1f1;
+      min-width: 225px; box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+      border-radius: 6px; z-index: 1000; top: 100%; left: 0;
+    }
+    .dropdown-content a {
+      color: #262b35; padding: 12px 16px; text-decoration: none; display: block; font-size: 14px; font-weight: 500; transition: background-color 0.2s;
+    }
+    .dropdown-content a:hover { background-color: #dfdfdf; }
+    .dropdown:hover .dropdown-content { display: block; }
+    .menu-links-right { display: flex; gap: 16px; }
+    .menu-link {
+      color: #262b35; text-decoration: none; font-size: 15px; font-weight: 500;
+      padding: 7px 18px; border-radius: 6px; transition: background 0.2s, color 0.2s;
+    }
+    .menu-link.active, .menu-link:hover { color: #102E50; background: #e4e4e4; }
+
+    .page-header {
+      background-color: #f9f9f9;
+      padding: 45px 40px;
+      text-align: center;
+      color: #333;
+      font-weight: 700;
+      margin-bottom: 30px;
+    }
+    .page-header h1 {
+      margin: 0 0 8px;
+      font-size: 28px;
+      font-weight: 700;
+    }
+    .breadcrumb a {
+      color: #666;
+      text-decoration: none;
+      font-weight: 400;
+      margin-right: 6px;
+    }
+    .breadcrumb span {
+      font-weight: 300;
+      color: #999;
+    }
+
+    .app-card {
+      display: flex; width: 100%; min-height: 100vh; padding: 20px 40px;
+      gap: 32px; box-sizing: border-box;
+    }
+    .main-area {
+      flex: 1; padding: 10px; background: var(--bg1);
+      min-height: 90vh; overflow-x: hidden;
+      margin-left: 0;
+      width: 100%;
+    }
+
+    .cards-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 28px; max-width: 1300px; margin: auto; padding: 0 16px; box-sizing: border-box;
+    }
+    .card {
+      background: var(--card-bg); border-radius: 12px; box-shadow: var(--soft-shadow);
+      overflow: hidden; padding: 12px; position: relative; border: 2px solid transparent;
+      transition: box-shadow 220ms ease, border-color 220ms ease;
+      cursor: pointer; display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .card:hover {
+      box-shadow: 0 0 0 3px rgba(59,130,246,0.18); border-color:  #102E50;
+    }
+    .card:focus-within, .card:focus {
+      box-shadow: 0 0 0 3px rgba(59,130,246,0.18); border-color:  #102E50;
+      outline: none;
+    }
+    .card img.img-wrap {
+      width: 100%; height: 200px; object-fit: cover; border-radius: 8px 8px 0 0;
+      display: block; margin-bottom: 12px;
+    }
+    .card-badge {
+      position: absolute; top: 10px; left: 10px; background: rgb(60, 173, 60);
+      color: #fff; padding: 4px 8px; font-size: 12px; border-radius: 6px; z-index: 10;
+    }
+    .card-badge.new {
+      background: rgb(60, 173, 60);
+    }
+    .card-info {
+      margin-top: 0; flex-grow: 1; display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .category {
+      font-size: 12px; color: var(--muted); margin-bottom: 6px;
+    }
+    .product-title {
+      font-size: 16px; margin: 0 0 8px; font-weight: 600; color: #102e50;
+    }
+    .rating {
+      font-size: 14px; margin-bottom: 6px; color: #333;
+    }
+    .rating .count {
+      font-size: 12px; color: var(--muted);
+    }
+    .card .add-btn {
+      margin-left: 12px;
+    }
+    .price-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 0;         
+      justify-content: space-between; 
+    }
+    .price-labels {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .price {
+      font-weight: 600; font-size: 18px; color: var(--card-accent);
+    }
+    .old-price {
+      font-size: 14px; color: var(--muted); text-decoration: line-through;
+    }
+    .add-btn {
+      background: var(--card-accent); color: #fff; border: none;
+      padding: 10px 14px; border-radius: 8px; cursor: pointer; font-weight: 700;
+      transition: background 0.3s; align-self: flex-start;
+    }
+    .add-btn:hover {
+      background: #e66d23;
+    }
+
+    @media (max-width: 992px) {
+      .main-area {
+        margin-left: 0; padding: 10px; width: 100%; min-height: auto;
+      }
+      .cards-grid {
+        grid-template-columns: repeat(auto-fill, minmax(200px,1fr)); padding: 0 10px;
+      }
+    }
+
+    footer {
+      background: #fff;
+      text-align: center;
+      padding: 20px;
+      margin-top: 40px;
+      border-top: 1px solid #ddd;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .img-hover-wrap {
+      position: relative;
+      width: 100%;
+    }
+    .hover-icons {
+      position: absolute;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 12px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s;
+    }
+    .img-hover-wrap:hover .hover-icons,
+    .card:hover .hover-icons {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .hover-icons button {
+      background: #fff;
+      color: #102E50;
+      border: none;
+      border-radius: 20%;
+      box-shadow: 0 3px 10px rgba(59,130,246,0.11);
+      width: 28px;
+      height: 28px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 14px;
+      cursor: pointer;
+      transition: background 0.18s, color 0.18s;
+    }
+    .hover-icons button:hover {
+      background: #bccff3;
+      transform: scale(1.1);
+    }
+    .cart-progress-bar {
+        display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 36px 0 38px 0;
+      gap: 0;
+      background: #fff;
+}
+.progress-step {
+    display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-width: 56px;
+}
+.step-icon {
+    width: 36px;
+      height: 36px;
+      background: #fff;
+      color: #bbb;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 19px;
+      border: 2.5px solid #ccc;
+      margin-bottom: 7px;
+      box-sizing: border-box;
+      transition: background 0.18s, color 0.18s, border-color 0.18s;
+}
+.progress-step.active .step-icon {
+    background: #f7cb46;
+    color: #111;
+    border-color: #f7cb46;
+}
+.step-label {
+    color: #888;
+      font-size: 14px;
+      font-weight: 700;
+      margin-bottom: 0;
+      letter-spacing: 0.5px;
+}
+.progress-step.active .step-label {
+    color: #111;
+    font-weight: 700;
+}
+.step-connector {
+    flex: 0 0 72px;
+      height: 2px;
+      background: #dde1e7;
+      margin: 0 8px;
+      border-radius: 2px;
+}
+@media (max-width:600px){
+    .cart-progress-bar {gap:0px;}
+    .step-connector{ flex-basis:24px;}
+    .step-label{font-size:11px;}
+    .step-icon{width:26px;height:26px;font-size:14px;}
+}
+
+.cart-table-wrapper {
+    width: 100vw;
+    max-width: 100%;
+    overflow-x: auto;
+    box-sizing: border-box;
+    padding-bottom: 120px;
+}
+.cart-table {
+    width: 100%;
+    min-width: 600px;
+    border-collapse: separate;
+    border-spacing: 0 26px;
+    background: #fff;
+}
+.cart-table th, .cart-table td {
+    padding: 26px 12px;
+    text-align: left;
+    font-size: 1em;
+    min-width: 80px;
+    background: #fff;
+    border: none;
+}
+/* Add big left padding to the first column (header and cell) */
+.cart-table th:first-child,
+.cart-table td:first-child {
+    padding-left: 42px;
+}
+.cart-table .product-cell {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+.cart-table img {
+    width: 90px;
+    height: 110px;
+    border-radius: 6px;
+    object-fit: cover;
+    background: #eee;
+    border: 1px solid #ccc;
+}
+/* Line separator: row border after each row except last */
+.cart-table tbody tr:not(:last-child) td {
+    border-bottom: 2px solid #eee;
+}
+.cart-table th {
+    background: #fafafa;
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    padding-top: 0;
+    padding-bottom: 0;
+}
+.cart-table thead tr th {
+    border-bottom: none;
+}
+.cart-table .delete-btn {
+    background: none;
+    border: none;
+    color: #e03a3c;
+    font-size: 22px;
+    cursor: pointer;
+}
+.cart-table .delete-btn:hover {
+    color: #a30d0e;
+}
+.qty-box {
+    display: flex;
+    align-items: center;
+    border: 1px solid #ccc;
+    width: 87px;
+    border-radius: 5px;
+    background: #fafafa;
+    overflow: hidden;
+}
+.qty-box button {
+    width: 31px;
+    height: 31px;
+    border: none;
+    background: #fff;
+    color: #111;
+    font-size: 18px;
+    cursor: pointer;
+    font-weight: bold;
+}
+.qty-box input {
+    width: 32px;
+    height: 31px;
+    text-align: center;
+    border: none;
+    background: #fafafa;
+}
+.cart-footer-area {
+    position: fixed;
+    left: 0;
+    bottom: 0;
+    width: 100vw;
+    max-width: 100%;
+    background: #fff;
+    box-shadow: 0 -2px 8px rgba(0,0,0,0.07);
+    z-index: 99;
+    margin: 0;
+    padding: 10px 3% 6px 3%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 18px;
+    min-height: 80px;
+    box-sizing: border-box;
+}
+.footer-fields-stack {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 8px;
+    min-width: 270px;
+    max-width: 500px;
+    height: 100%;
+}
+.footer-group {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    justify-content: center;
+}
+.footer-label {
+    font-size: 13px;
+    font-weight: 700;
+    color: #222;
+    margin-bottom: 3px;
+    letter-spacing: 0.8px;
+}
+.footer-fields-row {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 9px;
+    height: 40px;
+}
+.footer-fields-row input[type="text"], .footer-fields-row select {
+    border: 1px solid #aaa;
+    border-radius: 2px;
+    padding: 7px 8px;
+    font-size: 13px;
+}
+.footer-fields-row input[type="text"] {
+    min-width: 90px;
+}
+.footer-fields-row select {
+    min-width: 90px;
+    background:#fff;
+    color:#111;
+}
+.footer-fields-row .border-btn {
+    border: 1.5px solid #222;
+    background: #fff;
+    color: #111;
+    font-weight: bold;
+    font-size: 14px;
+    min-width: 80px;
+    padding: 6px 15px;
+    cursor: pointer;
+    transition: background 0.13s, color 0.13s;
+    height: 40px;
+}
+.footer-fields-row .border-btn:hover {
+    background: #111;
+    color: #fff;
+}
+.footer-summary-col {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 24px;
+    justify-content: flex-end;
+    flex: 0 0 auto;
+    margin-top: 0px;
+    height: 40px;
+}
+.footer-total-label {
+    font-size: 18px;
+    font-weight: 700;
+    text-align: right;
+    margin-bottom: 0;
+    margin-right: 0;
+    letter-spacing: 1px;
+    display: flex;
+    align-items: center;
+    height: 40px;
+}
+#cart-total {
+    font-size: 21px;
+    font-weight: 700;
+    margin-left: 8px;
+    margin-bottom: 0;
+    display: inline-block;
+}
+.footer-summary-col .black-btn {
+    background: #111;
+    color: #fff;
+    border: none;
+    width: 210px;
+    padding: 0 0;
+    font-weight: 700;
+    font-size: 16px;
+    border-radius: 2px;
+    cursor: pointer;
+    margin-bottom: 0;
+    transition: background 0.16s, color 0.16s;
+    height: 40px;
+    align-items: center;
+    display: flex;
+    justify-content: center;
+}
+.footer-summary-col .black-btn:hover {
+    background: #333;
+}
+#promo-msg {
+    font-size:13px;
+    color:#e03a3c;
+    margin-top:7px;
+}
+@media (max-width: 900px) {
+    .cart-table th, .cart-table td {
+        font-size: 0.95em;
+        padding: 17px 4px;
+    }
+    .cart-table th:first-child,
+    .cart-table td:first-child {
+        padding-left: 19px;
+    }
+    .cart-table img {
+        width: 60px;
+        height: 70px;
+    }
+    .cart-table {
+        min-width: 520px;
+    }
+}
+@media (max-width: 700px) {
+    .cart-table {
+        min-width: 440px;
+    }
+    .cart-table th, .cart-table td {
+        padding: 13px 3px;
+    }
+    .cart-table th:first-child,
+    .cart-table td:first-child {
+        padding-left: 13px;
+    }
+}
+@media (max-width: 600px) {
+    .cart-table {
+        min-width: 365px;
+    }
+    .cart-footer-area {
+        flex-direction: column;
+        gap: 14px;
+        padding: 12px 1%;
+        min-height: 120px;
+    }
+    .footer-summary-col {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 12px;
+    }
+    .cart-table-wrapper {
+        padding-bottom: 250px;
+    }
+    .footer-total-label {
+        justify-content: flex-start;
+        margin-bottom: 10px;
+    }
+    .cart-table th, .cart-table td {
+        padding: 9px 2px;
+    }
+    .cart-table th:first-child,
+    .cart-table td:first-child {
+        padding-left: 8px;
+    }
+}
+@media (max-width: 500px) {
+    .cart-table {
+        min-width: 325px;
+    }
+    .cart-table-wrapper {
+        padding-bottom: 300px;
+    }
+    .cart-table th, .cart-table td {
+        padding: 6px 1px;
+    }
+    .cart-table th:first-child,
+    .cart-table td:first-child {
+        padding-left: 4px;
+    }
+}
+  </style>
+</head>
+<body>
+  <div class="page-bg">
+    <header class="topbar" role="banner" aria-label="Primary header">
+      <div class="nav-logo">
+        <img src="http://localhost/DigitalStoreAbana/assets/images/logo.png" alt="Abana Logo" />
+        <span>AbanaPh</span>
+      </div>
+      <div class="searchwrap">
+        <input type="text" id="search-input" placeholder="Search products" aria-label="Search products" />
+        <button class="search-btn" title="Search">
+          <i class="fa fa-search"></i>
+        </button>
+      </div>
+      <div class="top-actions">
+       
+        <button class="icon-btn cart-btn" title="cart" aria-label="Cart">
+            <svg viewBox="0 0 24 24">
+              <path d="M3 3h2l1 12h12l1-7H8"
+                stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+            </svg>
+            <span class="badge">6</span>
+          </button>
+          
+          <button class="icon-btn" title="favorites" aria-label="Favorites">
+            <i class="fa-regular fa-heart" style="font-size:20px;"></i>
+          </button>
+          <button class="icon-btn" title="notifications" aria-label="Notifications">
+            <i class="fa-regular fa-bell" style="font-size:20px;"></i>
+          </button>
+          
+          <div class="avatar">
+            <a href="#"><i class="fa-solid fa-user"></i></a>
+          </div>
+      </div>
+    </header>
+
+    <div class="container">
+      <div class="main-menu-bar">
+        <div class="dropdown">
+          <button class="menu-btn">
+            <i class="fa fa-th-large"></i> Browse All Categories <i class="fa fa-chevron-down"></i>
+          </button>
+          <div class="dropdown-content">
+            <a href="#">Fruits</a>
+            <a href="#">Vegetables</a>
+            <a href="#">Dairy</a>
+            <a href="#">Snacks</a>
+          </div>
+        </div>
+        <div class="menu-links-right">
+          <a href="#" class="menu-link">Home</a>
+          <a href="#" class="menu-link">Shop</a>
+          <a href="#" class="menu-link">About</a>
+          <a href="#" class="menu-link">Contact</a>
+        </div>
+      </div>
+      <div class="cart-progress-bar">
+        <div class="progress-step active">
+            <span class="step-icon"><i class="fas fa-shopping-cart"></i></span>
+            <span class="step-label">Cart</span>
+        </div>
+        <div class="step-connector"></div>
+        <div class="progress-step">
+            <span class="step-icon"><i class="fas fa-location-dot"></i></span>
+            <span class="step-label">Address</span>
+        </div>
+        <div class="step-connector"></div>
+        <div class="progress-step">
+            <span class="step-icon"><i class="fas fa-credit-card"></i></span>
+            <span class="step-label">Payment</span>
+        </div>
+        <div class="step-connector"></div>
+        <div class="progress-step">
+            <span class="step-icon"><i class="fas fa-circle-check"></i></span>
+            <span class="step-label">Success</span>
+        </div>
+    </div>
+    <div class="cart-table-wrapper">
+      <table class="cart-table">
+        <thead>
+          <tr>
+            <th>PRODUCT</th>
+            <th>PRICE</th>
+            <th>QUANTITY</th>
+            <th>TOTAL</th>
+            <th>DELETE</th>
+          </tr>
+        </thead>
+        <tbody id="cart-body"></tbody>
+      </table>
+    </div>
+    <div class="cart-footer-area">
+      <div class="footer-fields-stack">
+        <div class="footer-group">
+          <label class="footer-label">PROMOTION CODE</label>
+          <div class="footer-fields-row">
+            <select id="coupon-select">
+              <option value="">Select Coupon</option>
+            </select>
+            <input type="text" id="promo" placeholder="Enter Coupon" />
+            <button id="apply-promo" class="border-btn">APPLY</button>
+          </div>
+          <div id="promo-msg"></div>
+        </div>
+      </div>
+      <div class="footer-summary-col">
+        <div class="footer-total-label">TOTAL <span id="cart-total">₱0.00</span></div>
+        <button id="checkout" class="black-btn">PROCEED TO CHECKOUT</button>
+      </div>
+    </div>
+    
+  <footer>
+      <p>© 2025 Abana Digital Store. All rights reserved.</p>
+  </footer>
+  </div>
+  <script>
+    const products = [
+      { id: 1, name: "WINDBREAKER", price: 600, qty: 1, img: "vegi.jpg", code: "4587926", size: "XL", color: "Black" },
+      { id: 2, name: "CARLA PARKA", price: 400, qty: 1, img: "https://dummyimage.com/60x80/cfcfcf/666666&text=Carla+Parka", code: "4587926", size: "XL", color: "Black" },
+      { id: 3, name: "CARLA PARKA", price: 400, qty: 1, img: "https://dummyimage.com/60x80/cfcfcf/666666&text=Carla+Parka", code: "4587926", size: "XL", color: "Black" },
+      { id: 4, name: "CARLA PARKA", price: 400, qty: 1, img: "https://dummyimage.com/60x80/cfcfcf/666666&text=Carla+Parka", code: "4587926", size: "XL", color: "Black" },
+      { id: 5, name: "CARLA PARKA", price: 400, qty: 1, img: "https://dummyimage.com/60x80/cfcfcf/666666&text=Carla+Parka", code: "4587926", size: "XL", color: "Black" },
+    ];
+    const sellerCoupons = [
+      { code: "WINTER10", label: "WINTER10 - 10% OFF", discount: 0.10 },
+      { code: "FREESHIP", label: "FREESHIP - $50 OFF", discount: 50 },
+      { code: "VIP30", label: "VIP30 - 30% OFF", discount: 0.30 }
+    ];
+    let appliedCoupon = null;
+    function renderCoupons() {
+      const select = document.getElementById('coupon-select');
+      select.innerHTML = '<option value="">Select Coupon</option>';
+      sellerCoupons.forEach(coupon => {
+        const opt = document.createElement('option');
+        opt.value = coupon.code;
+        opt.textContent = coupon.label;
+        select.appendChild(opt);
+      });
+    }
+    function getCartSubtotal() {
+      return products.reduce((sum, prod) => sum + (prod.price * prod.qty), 0);
+    }
+    function calculateDiscount(subtotal) {
+      if (!appliedCoupon) return 0;
+      if (appliedCoupon.discount < 1) {
+        return subtotal * appliedCoupon.discount;
+      } else {
+        return Math.min(subtotal, appliedCoupon.discount);
+      }
+    }
+    function renderCart() {
+      const tbody = document.getElementById('cart-body');
+      tbody.innerHTML = '';
+      let total = 0;
+      products.forEach((product, i) => {
+        const tr = document.createElement('tr');
+        const productCell = document.createElement('td');
+        productCell.className = 'product-cell';
+        productCell.innerHTML = `<img src="${product.img}" alt="${product.name}"><div><div style="font-weight:700;letter-spacing:1px;font-size:17px">${product.name}</div><div style="font-size:13px;">Product Code: ${product.code}<br>Size: XL<br>Color: Black</div></div>`;
+        tr.appendChild(productCell);
+        const priceCell = document.createElement('td');
+        priceCell.textContent = `₱${product.price}`;
+        tr.appendChild(priceCell);
+        const qtyCell = document.createElement('td');
+        qtyCell.innerHTML = `<div class="qty-box"><button onclick="updateQty(${product.id}, ${product.qty - 1})"><i class="fas fa-minus"></i></button><input type="number" min="1" value="${product.qty}" onchange="updateQty(${product.id}, this.value)"><button onclick="updateQty(${product.id}, ${product.qty + 1})"><i class="fas fa-plus"></i></button></div>`;
+        tr.appendChild(qtyCell);
+        const totalCell = document.createElement('td');
+        const line = product.price * product.qty;
+        totalCell.textContent = `₱${line}`;
+        tr.appendChild(totalCell);
+        total += line;
+        const delCell = document.createElement('td');
+        delCell.innerHTML = `<button class="delete-btn" onclick="deleteItem(${product.id})"><i class="fas fa-times"></i></button>`;
+        tr.appendChild(delCell);
+        tbody.appendChild(tr);
+      });
+      let subtotal = getCartSubtotal();
+      let discount = calculateDiscount(subtotal);
+      let finalTotal = subtotal - discount;
+      document.getElementById('cart-total').textContent = `₱${finalTotal.toFixed(2)}`;
+    }
+    window.updateQty = function(id, qty) {
+      for (let prod of products) {
+        if (prod.id === id) {
+          prod.qty = Math.max(1, parseInt(qty));
+          break;
+        }
+      }
+      renderCart();
+    };
+    window.deleteItem = function(id) {
+      const index = products.findIndex(p => p.id === id);
+      if (index > -1) products.splice(index, 1);
+      renderCart();
+    };
+    document.getElementById('checkout').onclick = () => alert('Proceed to checkout');
+    document.getElementById('coupon-select').onchange = function() {
+      const selectedCode = this.value;
+      document.getElementById('promo').value = selectedCode;
+    };
+    document.getElementById('apply-promo').onclick = function() {
+      const code = document.getElementById('promo').value.trim().toUpperCase();
+      const msg = document.getElementById('promo-msg');
+      const match = sellerCoupons.find(c => c.code.toUpperCase() === code);
+      if (match) {
+        appliedCoupon = match;
+        msg.textContent = `Coupon "${match.code}" applied!`;
+        msg.style.color = "#0b8d3a";
+      } else if (code.length === 0) {
+        appliedCoupon = null;
+        msg.textContent = "";
+      } else {
+        appliedCoupon = null;
+        msg.textContent = "Invalid or unavailable coupon code.";
+        msg.style.color = "#e03a3c";
+      }
+      renderCart();
+    };
+    renderCoupons();
+    renderCart();
+      </script>
+</body>
+</html>
